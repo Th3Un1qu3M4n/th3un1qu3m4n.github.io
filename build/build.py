@@ -312,7 +312,7 @@ def page():
 <a class="skip" href="#map">Skip to the map</a>
 <header class="top">
   <a class="brand" href="#">Muhammad Ahmed <span>Cross-Domain Systems Architect</span></a>
-  <nav aria-label="Links"><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a><a href="#contact" class="btn-sm">Contact</a></nav>
+  <nav aria-label="Links"><a href="resume.html">Resume</a><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a><a href="#contact" class="btn-sm">Contact</a></nav>
 </header>
 
 <main>
@@ -363,7 +363,7 @@ def page():
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <h2 id="contact-h">Have a system to design?</h2>
   <p>I'm open to remote roles. The quickest way to reach me is LinkedIn.</p>
-  <p class="cta"><a class="btn" href="{LI}">Message me on LinkedIn</a><a class="btn ghost" href="{GH}">See my code</a></p>
+  <p class="cta"><a class="btn" href="{LI}">Message me on LinkedIn</a><a class="btn ghost" href="resume.html">View resume</a><a class="btn ghost" href="resume.pdf" download="Muhammad-Ahmed-Resume.pdf">Download PDF resume</a></p>
 </section>
 </main>
 
@@ -657,6 +657,9 @@ NOT_FOUND = """<!doctype html>
 
 VER_CSS = hashlib.sha1(CSS.encode()).hexdigest()[:8]
 VER_JS = hashlib.sha1(JS.encode()).hexdigest()[:8]
+
+import resume_page
+resume_page.build(OUT)
 
 for name, content in [("index.html", page()), ("styles.css", CSS.strip() + "\n"), ("map.js", JS.strip() + "\n"),
                       ("favicon.svg", FAVICON), ("404.html", NOT_FOUND)]:
