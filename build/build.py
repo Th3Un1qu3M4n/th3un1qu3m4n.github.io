@@ -120,6 +120,17 @@ TIMELINE = [
     ("2015–2016", "Security researcher, Bugcrowd", "Looked for and reported vulnerabilities in bug bounty programs."),
 ]
 
+RANGE = [
+    ("Security", "Security researcher on Bugcrowd in 2015–2016. Audit logging and access control to NIST SP 800-53, secrets encrypted at rest, air-gapped deployments."),
+    ("AI", "Local LLMs served with vLLM, voice agents on LiveKit, retrieval with Qdrant, and TensorFlow Lite models running on the phone."),
+    ("Cloud and on-premises", "AWS and Azure in production, Docker and Kubernetes, Nginx, DNS and SSL, repeatable installs on networks with no internet, and a Proxmox home lab."),
+    ("Web and mobile", "React and Next.js front ends, NestJS microservices, and React Native apps for iOS and Android."),
+    ("Integrations", "Stripe, Authorize.net, DocuSign, Twilio, Active Directory, GPS hardware, and real-time updates over WebSockets."),
+    ("Blockchain", "Solidity contracts, Hyperledger Fabric networks, IPFS nodes, and NFT minting on Ethereum and Arweave."),
+    ("No-code and automation", "WordPress, WooCommerce, Elementor and Divi sites for clients, and n8n pipelines."),
+    ("Games", "Personal projects in Unity when I was a kid, which is where I first learned to build things."),
+]
+
 CERTS = [
     "AWS Certified AI Practitioner",
     "Red Hat DO188: Containers with Podman",
@@ -169,16 +180,17 @@ def page():
         for y, t, d in TIMELINE
     )
     certs = "\n".join(f"<li>{esc(c)}</li>" for c in CERTS)
+    rng = "\n".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in RANGE)
 
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Ahmed, full-stack engineer</title>
-<meta name="description" content="Full-stack engineer in Islamabad building secure web and mobile products: payment and document integrations, audit-ready platforms and on-premises AI. NestJS, React, React Native, AWS.">
-<meta property="og:title" content="Muhammad Ahmed, full-stack engineer">
-<meta property="og:description" content="Secure web and mobile products, end to end. Former Bugcrowd researcher, now at Tekrowe.">
+<title>Muhammad Ahmed, engineer and solution architect</title>
+<meta name="description" content="Engineer and solution architect in Islamabad. Security, blockchain, cloud and on-premises infrastructure, web and mobile, and AI. Designs whole systems and learns new stacks fast.">
+<meta property="og:title" content="Muhammad Ahmed, engineer and solution architect">
+<meta property="og:description" content="I learn new technology fast and design the whole system. Security, blockchain, infrastructure, web, mobile and AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://th3un1qu3m4n.github.io/">
 <meta name="theme-color" content="#1B2027">
@@ -193,6 +205,7 @@ def page():
 <header class="site-header">
   <a class="name" href="#top">Muhammad Ahmed</a>
   <nav aria-label="Sections">
+    <a href="#range">Range</a>
     <a href="#work">Work</a>
     <a href="#open-source">Open source</a>
     <a href="#experience">Experience</a>
@@ -202,10 +215,18 @@ def page():
 
 <main id="main">
 <section class="intro" id="top">
-  <h1>I build secure web and mobile products, end to end.</h1>
-  <p class="lede">I'm a full-stack engineer in Islamabad. I started out as a security researcher on Bugcrowd, spent three years freelancing for international clients, and since 2023 I've built platforms at Tekrowe for government and private-sector clients: payment and document-signing integrations, audit-ready case management, and AI that runs on the client's own servers.</p>
-  <p>Most of my work is in NestJS, React and React Native, on AWS and Azure. I'm open to remote roles.</p>
+  <h1>I learn new technology fast and design the whole system.</h1>
+  <p class="lede">I'm an engineer in Islamabad who has worked across more fields than most: games in Unity as a kid, bug bounties on Bugcrowd, blockchain apps, WordPress stores, web and mobile products, cloud and air-gapped infrastructure, and AI. At Tekrowe I work like a solution architect: I sit with the client, design the system and build it end to end.</p>
+  <p>AI tools let me get productive in an unfamiliar stack in days rather than months. I still read, test and own everything I ship. I'm open to remote roles.</p>
   <p class="links"><a href="{LI}">LinkedIn</a> <a href="{GH}">GitHub</a> <a href="{GH_WORK}">GitHub at Tekrowe</a></p>
+</section>
+
+<section id="range" aria-labelledby="range-h">
+  <h2 id="range-h">Range</h2>
+  <p>Fields I've built real things in, and what I did there.</p>
+  <dl class="range">
+{rng}
+  </dl>
 </section>
 
 <section id="work" aria-labelledby="work-h">
@@ -373,6 +394,12 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .dated .stack { margin-top: 0.4rem; }
 .edu { margin-top: 1.5rem; color: var(--muted); }
 
+.range { margin: 0; }
+.range div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.5rem; padding: 0.9rem 0; border-top: 1px solid #2E3540; }
+.range div:last-child { border-bottom: 1px solid #2E3540; }
+.range dt { font-weight: 600; }
+.range dd { margin: 0; }
+
 .people { list-style: none; margin: 0; padding: 0; }
 .people li { padding: 1.1rem 0; border-top: 1px solid #2E3540; }
 .people li:last-child { border-bottom: 1px solid #2E3540; }
@@ -388,7 +415,8 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 @media (max-width: 34rem) {
   body { font-size: 1rem; }
   .lede { font-size: 1.0625rem; }
-  .dated li { grid-template-columns: 1fr; }
+  .dated li, .range div { grid-template-columns: 1fr; }
+  .range dt { margin-bottom: 0.2rem; }
   .dated .when { padding: 0 0 0.2rem; }
   main > section + section { margin-top: 4.5rem; }
   .project { margin-top: 3.5rem; }
