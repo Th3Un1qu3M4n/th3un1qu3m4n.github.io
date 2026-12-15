@@ -2,6 +2,7 @@
 
 Run: python build/build.py   (writes to site/)
 """
+import hashlib
 import os
 from diagrams import ALL
 
@@ -221,7 +222,7 @@ def domain_buttons():
         n = sum(1 for p in PROJECTS if k in p["domains"])
         out.append(f'<li><button class="dom" type="button" data-d="{k}" aria-pressed="false">'
                    f'<span class="dot" aria-hidden="true"></span><span class="dn">{esc(name)}</span>'
-                   f'<span class="cnt" aria-label="{n} projects">{n}</span></button></li>')
+                   f'<span class="cnt" aria-label="{n} project{"s" if n != 1 else ""}">{n}</span></button></li>')
     return "\n".join(out)
 
 
@@ -305,7 +306,7 @@ def page():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={VER_CSS}">
 </head>
 <body>
 <a class="skip" href="#map">Skip to the map</a>
@@ -370,7 +371,7 @@ def page():
 
 {dialogs()}
 
-<script src="map.js" defer></script>
+<script src="map.js?v={VER_JS}" defer></script>
 </body>
 </html>
 """
@@ -653,6 +654,9 @@ NOT_FOUND = """<!doctype html>
 <body><main><section class="hero"><h1>This page doesn't exist.</h1>
 <p class="lede">The address may be from my old portfolio. <a href="/">Go to the map</a>.</p></section></main></body></html>
 """
+
+VER_CSS = hashlib.sha1(CSS.encode()).hexdigest()[:8]
+VER_JS = hashlib.sha1(JS.encode()).hexdigest()[:8]
 
 for name, content in [("index.html", page()), ("styles.css", CSS.strip() + "\n"), ("map.js", JS.strip() + "\n"),
                       ("favicon.svg", FAVICON), ("404.html", NOT_FOUND)]:
