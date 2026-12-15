@@ -238,11 +238,18 @@ def page():
 </section>
 
 <section id="recommendation" aria-labelledby="rec-h">
-  <h2 id="rec-h">What people say</h2>
-  <figure class="quote">
-    <blockquote><p>I have known Ahmed for more than 5 years now, we have done multiple projects together. What I liked most about him is his professionalism, attention to detail and of course his programming skills.</p></blockquote>
-    <figcaption><a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a>, cybersecurity professional (ISO 27001 Lead Auditor, CEH, CHFI, CySA+). Recommendation on LinkedIn, 2023.</figcaption>
-  </figure>
+  <h2 id="rec-h">Recommended by</h2>
+  <p>Both are security professionals who mentored me and have recommended my work on LinkedIn.</p>
+  <ul class="people">
+    <li>
+      <h3><a href="https://www.linkedin.com/in/osama-mahmood/">Osama Mahmood</a></h3>
+      <p>Senior Security and Threat Response Engineer at Catawiki in Amsterdam, previously Cyber Security Lead at the fintech Tabby. OSCP+.</p>
+    </li>
+    <li>
+      <h3><a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a></h3>
+      <p>System Analyst at Pakistan's Ministry of Federal Education and Professional Training. ISO 27001 Lead Auditor, CEH, CHFI, CompTIA CySA+.</p>
+    </li>
+  </ul>
 </section>
 
 <section id="certifications" aria-labelledby="cert-h">
@@ -366,11 +373,11 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .dated .stack { margin-top: 0.4rem; }
 .edu { margin-top: 1.5rem; color: var(--muted); }
 
-.quote { margin: 0; }
-.quote blockquote { margin: 0; font-size: 1.3125rem; line-height: 1.5; text-indent: -0.42em; }
-.quote blockquote p::before { content: "\\201C"; }
-.quote blockquote p::after { content: "\\201D"; }
-.quote figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 0.75rem; }
+.people { list-style: none; margin: 0; padding: 0; }
+.people li { padding: 1.1rem 0; border-top: 1px solid #2E3540; }
+.people li:last-child { border-bottom: 1px solid #2E3540; }
+.people h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
+.people p { margin: 0; color: var(--muted); }
 
 .certs { margin: 0; padding-left: 1.1rem; }
 .certs li { margin-bottom: 0.35rem; }
