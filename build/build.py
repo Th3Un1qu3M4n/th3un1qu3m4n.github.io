@@ -1,448 +1,574 @@
+"""Builds the portfolio: an interactive map of domains and projects.
+
+Run: python build/build.py   (writes to site/)
+"""
 import os
 from diagrams import ALL
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "site")
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "site")
 os.makedirs(OUT, exist_ok=True)
 
 GH = "https://github.com/Th3Un1qu3M4n"
 GH_WORK = "https://github.com/mahmed-tekrowe"
 LI = "https://www.linkedin.com/in/th3un1qu3m4n/"
 
+DOMAINS = [
+    ("security", "Security"),
+    ("ai", "AI"),
+    ("infra", "Cloud and on-prem"),
+    ("web", "Web"),
+    ("mobile", "Mobile"),
+    ("blockchain", "Blockchain"),
+    ("nocode", "No-code"),
+    ("games", "Games"),
+]
+
+# group: tekrowe | oss | earlier
 PROJECTS = [
-    dict(
-        key="investigation",
-        title="Case management for aviation incident investigations",
-        context="For a government aviation body.",
-        problem="Investigators needed one place to record incidents, attach evidence and agree on a final report, on a network with no internet access.",
-        built=[
-            "Case registration with reference data that admins manage themselves, so a new incident type doesn't need a release.",
-            "Resumable uploads on the TUS protocol for very large evidence files, processed by a multi-process Node.js worker pool.",
-            "Report writing, version history and multi-stage approvals through an embedded OnlyOffice server.",
-            "Audit logging and access control mapped to NIST SP 800-53, and a Docker-based install that can be repeated inside the air-gapped network.",
-        ],
-        stack="NestJS, React, PostgreSQL, Docker, TUS, OnlyOffice",
-    ),
-    dict(
-        key="estimation",
-        title="On-premises AI that turns RFQ documents into estimates",
-        context="For a company that bids on large projects.",
-        problem="Estimators were reading hundreds of documents for every bid by hand, and the documents were too sensitive to send to an outside AI service.",
-        built=[
-            "Ingestion of RFQ emails and their attachments, matched automatically to the right project.",
-            "Extraction of technical, commercial and estimation data from PDFs, spreadsheets, specifications and drawings.",
-            "Analysis across all of a project's documents together rather than one file at a time.",
-            "A local LLM served with vLLM behind a FastAPI service, with Active Directory sign-in and per-project file access.",
-        ],
-        stack="NestJS, React, PostgreSQL, Python, FastAPI, vLLM, Docker, Active Directory",
-    ),
-    dict(
-        key="automotive",
-        title="Microservices for an online car sales platform",
-        context="For an automotive marketplace.",
-        problem="Taking a car sale from listing to signed contract and payment touches a lot of outside systems, and each part of the business moves at its own pace.",
-        built=[
-            "A backend of 10–12 NestJS services with clear boundaries, behind a GraphQL gateway and talking to each other through RabbitMQ.",
-            "Permission-based access for buyers, dealers and staff.",
-            "Integrations with Authorize.net, DocuSign, Twilio, FCM, VinAudit and Google Places.",
-            "A Next.js front end, deployed with Docker and Nginx on Azure VMs and on-premises servers.",
-        ],
-        stack="NestJS, Next.js, GraphQL, RabbitMQ, PostgreSQL, Sequelize, Azure, Docker, Nginx",
-    ),
-    dict(
-        key="ridehailing",
-        title="Real-time ride-hailing platform",
-        context="For a ride-hailing service.",
-        problem="Riders, drivers and dispatchers all need to see the same trip at the same moment, and pay without friction at the end of it.",
-        built=[
-            "Rider and driver apps for iOS and Android in React Native, with live ride tracking.",
-            "A real-time admin portal in React.",
-            "Geospatial driver matching with PostgreSQL and PostGIS.",
-            "Stripe payments with cards, Apple Pay and Google Pay, running in production on AWS (EC2, RDS, S3, load balancer, Certificate Manager).",
-        ],
-        stack="NestJS, React, React Native, PostgreSQL, PostGIS, TypeORM, Stripe, Pusher, AWS",
-    ),
-    dict(
-        key="voice",
-        title="Voice AI agents that answer from live business data",
-        context="For an AI voice and automation product.",
-        problem="Businesses wanted voice agents that answer from their own data, which changes all the time.",
-        built=[
-            "Scalable voice chatbots on LiveKit for real-time conversations.",
-            "A LiveKit widget that adds voice and video to another app with a few lines of code.",
-            "Retrieval pipelines over live database data, using Qdrant for semantic search and context.",
-        ],
-        stack="NestJS, React, LiveKit, Qdrant, PostgreSQL, Redis, Docker, AWS",
-    ),
-    dict(
-        key="petsafety",
-        title="Pet safety app with on-device AI and GPS tracking",
-        context="For a pet safety and social app.",
-        problem="Owners want to know when something is wrong with their pet, even when the app is closed.",
-        built=[
-            "Research and development on distress-sound detection with TensorFlow Lite in a native module, so it keeps running in the background.",
-            "Virtual Leash, which verifies a pet from a photo.",
-            "GPS collar integration from vendor choice to device protocol, with real-time tracking and geofences for different behaviours.",
-            "Nearby users, geospatial search and chat with PostGIS, plus an n8n pipeline for publishing content.",
-        ],
-        stack="NestJS, React Native, PostgreSQL, PostGIS, TensorFlow Lite, AWS, n8n",
-    ),
+    dict(key="investigation", group="tekrowe", title="Aviation incident investigations",
+         full="Case management for aviation incident investigations",
+         domains=["security", "infra", "web"],
+         setting="A government aviation body needed to record incidents, collect evidence and agree on reports, on a network with no internet access.",
+         built=["Case registration with reference data that admins manage themselves",
+                "Resumable uploads (TUS) for very large evidence files, processed by a multi-process worker pool",
+                "OnlyOffice reports with multi-stage approvals, NIST SP 800-53 audit controls and a repeatable Docker install inside the air gap"],
+         stack=["NestJS", "React", "PostgreSQL", "Docker", "TUS", "OnlyOffice"]),
+    dict(key="estimation", group="tekrowe", title="On-prem AI for RFQ estimates",
+         full="On-premises AI that turns RFQ documents into estimates",
+         domains=["ai", "security", "infra", "web"],
+         setting="Estimators were reading hundreds of documents per bid, and the documents were too sensitive for an outside AI service.",
+         built=["Ingestion of RFQ emails and attachments, matched to the right project",
+                "Extraction of technical, commercial and estimation data across PDFs, spreadsheets and drawings",
+                "A local LLM served with vLLM behind FastAPI, with Active Directory sign-in"],
+         stack=["NestJS", "React", "PostgreSQL", "FastAPI", "vLLM", "Active Directory"]),
+    dict(key="automotive", group="tekrowe", title="Car sales microservices",
+         full="Microservices for an online car sales platform",
+         domains=["web", "infra"],
+         setting="An online car marketplace needed to take a sale from listing to signed contract and payment.",
+         built=["10–12 NestJS services behind a GraphQL gateway, exchanging events over RabbitMQ",
+                "Permission-based access for buyers, dealers and staff",
+                "Authorize.net, DocuSign, Twilio, FCM and VinAudit integrations, on Azure and on-premises"],
+         stack=["NestJS", "Next.js", "GraphQL", "RabbitMQ", "Azure", "Docker"]),
+    dict(key="ridehailing", group="tekrowe", title="Real-time ride-hailing",
+         full="Real-time ride-hailing platform",
+         domains=["mobile", "web", "infra"],
+         setting="Riders, drivers and dispatchers needed to see the same trip at the same moment.",
+         built=["React Native rider and driver apps with live tracking, plus a real-time React admin portal",
+                "Driver matching with PostgreSQL and PostGIS",
+                "Stripe payments with cards and wallets, in production on AWS"],
+         stack=["React Native", "NestJS", "PostGIS", "Stripe", "Pusher", "AWS"]),
+    dict(key="voice", group="tekrowe", title="Voice AI agents",
+         full="Voice AI agents that answer from live business data",
+         domains=["ai", "web", "infra"],
+         setting="Businesses wanted voice agents that answer from their own, constantly changing data.",
+         built=["Scalable voice agents on LiveKit",
+                "A drop-in LiveKit widget that adds voice and video to other apps",
+                "Retrieval over live database data with Qdrant"],
+         stack=["LiveKit", "NestJS", "React", "Qdrant", "Redis", "AWS"]),
+    dict(key="petsafety", group="tekrowe", title="Pet safety with on-device AI",
+         full="Pet safety app with on-device AI and GPS tracking",
+         domains=["mobile", "ai"],
+         setting="A pet safety app needed to notice trouble even when the app is closed.",
+         built=["Background distress-sound detection with TensorFlow Lite in a native module",
+                "GPS collar integration from vendor choice to device protocol, with live tracking and geofences",
+                "Photo-based pet verification, and nearby search and chat with PostGIS"],
+         stack=["React Native", "TensorFlow Lite", "NestJS", "PostGIS", "AWS"]),
+    dict(key="saas", group="oss", title="Multi-tenant SaaS backend",
+         full="saas-support-backend",
+         domains=["security", "web"],
+         setting="A multi-tenant NestJS API where each organisation connects its own voice AI account.",
+         built=["Clerk authentication on every route, with organisation roles resolved on the server",
+                "Customer API keys encrypted with AES-256-GCM before they're stored, and never sent back",
+                "Structured logs that never record tokens or keys"],
+         stack=["NestJS", "TypeScript", "MongoDB", "Clerk"],
+         link=f"{GH}/saas-support-backend"),
+    dict(key="voicews", group="oss", title="Self-hosted voice loop",
+         full="voice-chat-websockets",
+         domains=["ai", "web"],
+         setting="Speech-to-text and spoken replies without paid speech APIs.",
+         built=["Microphone audio streamed over WebSockets from an AudioWorklet",
+                "Whisper for transcription and Piper for speech, run in worker threads",
+                "Room-based connections and Docker setup"],
+         stack=["FastAPI", "Whisper", "Piper", "React", "Docker"],
+         link=f"{GH}/voice-chat-websockets"),
+    dict(key="cadence", group="oss", title="Cadence: git activity reports",
+         full="cadence",
+         domains=["ai"],
+         setting="AI reports on a team's git activity. Self-hosted and runs on Gemini's free tier.",
+         built=[], stack=["JavaScript", "Gemini"], link=f"{GH_WORK}/cadence"),
+    dict(key="rental", group="earlier", title="Luxury rental app", year="2023",
+         full="Luxury rental app and admin panel",
+         domains=["mobile", "web"],
+         setting="iOS and Android app for a luxury smart-home rental service: butler chat, member benefits and live expense tracking, with an admin panel.",
+         built=[], stack=["React Native", "Node.js", "Stripe", "AWS"]),
+    dict(key="nftvideo", group="earlier", title="Video NFT minting", year="2023",
+         full="Video NFT minting platform",
+         domains=["blockchain", "infra"],
+         setting="Turned images into video NFTs with sound using FFmpeg, stored permanently on Arweave and minted with Solidity contracts.",
+         built=[], stack=["MERN", "Solidity", "Arweave", "FFmpeg", "EC2", "Nginx"]),
+    dict(key="nftbooks", group="earlier", title="NFT book marketplace", year="2022",
+         full="NFT book marketplace, Authornate",
+         domains=["blockchain", "mobile"],
+         setting="Backend and mobile features: real-time chat, encrypted NFT minting, and wallet creation and recovery.",
+         built=[], stack=["NestJS", "MongoDB", "Redis", "React Native", "IPFS"]),
+    dict(key="sites", group="earlier", title="Client sites and stores", year="2019–22",
+         full="Freelance websites, stores and web apps",
+         domains=["nocode", "web", "infra"],
+         setting="Sites and stores for international clients in WordPress, WooCommerce, Elementor and Divi, plus React and Laravel apps and the servers, DNS and SSL behind them.",
+         built=[], stack=["WordPress", "WooCommerce", "React", "Laravel", "Nginx"]),
+    dict(key="homelab", group="earlier", title="Home lab and automation",
+         full="Proxmox home lab and home automation",
+         domains=["infra"],
+         setting="A Proxmox server running Home Assistant, camera monitoring and Ubuntu services, with ESP8266 home automation.",
+         built=[], stack=["Proxmox", "Home Assistant", "ESP8266", "Ubuntu"]),
+    dict(key="bugcrowd", group="earlier", title="Bug bounties on Bugcrowd", year="2015–16",
+         full="Security research on Bugcrowd",
+         domains=["security"],
+         setting="Looked for and reported vulnerabilities in bug bounty programs. This is where I learned to think about how systems break.",
+         built=[], stack=["Web security"]),
+    dict(key="unity", group="earlier", title="Unity games",
+         full="Games in Unity",
+         domains=["games"],
+         setting="Personal Unity projects as a kid, which is where I first learned to build things.",
+         built=[], stack=["Unity", "C#"]),
 ]
 
-OPEN_SOURCE = [
-    ("saas-support-backend", f"{GH}/saas-support-backend",
-     "A multi-tenant NestJS API. Organisation admins connect their own Vapi account, and the API key is encrypted with AES-256-GCM before it is stored and never sent back."),
-    ("voice-chat-websockets", f"{GH}/voice-chat-websockets",
-     "A self-hosted voice loop: microphone audio over WebSockets, Whisper for speech-to-text and Piper for spoken replies. FastAPI and React."),
-    ("cadence", f"{GH_WORK}/cadence",
-     "AI reports on a team's git activity. Self-hosted, and runs on Gemini's free tier. On my Tekrowe GitHub account."),
+GROUPS = [("tekrowe", "Built at Tekrowe"), ("oss", "Open source"), ("earlier", "Earlier and personal")]
+
+PATH = [
+    ("2015", "Security researcher, Bugcrowd"),
+    ("2019", "Freelance web developer"),
+    ("2022", "Intern at Ideofuzion, then backend developer at Authornate; lead at Google Developer Student Club"),
+    ("2023", "BS Computer Science, COMSATS; joined Tekrowe as Full Stack AI Engineer"),
+    ("Now", "Designing client systems at Tekrowe; quarterly recognition award; mentor and tech talks"),
 ]
 
-EARLIER = [
-    ("2023", "Luxury rental app",
-     "iOS and Android app with an admin panel for a luxury smart-home rental service: chat with a personal butler, member benefits and live expense tracking.",
-     "React Native, Node.js, Stripe, AWS"),
-    ("2023", "Video NFT minting platform",
-     "Turned images into video NFTs with sound using FFmpeg, stored them permanently on Arweave and minted them with Solidity contracts.",
-     "MongoDB, Express, React, Node.js, Solidity, AWS EC2, Nginx, PM2"),
-    ("2022", "NFT book marketplace, Authornate",
-     "Backend and mobile features: real-time chat, encrypted NFT minting, and wallet creation and recovery.",
-     "NestJS, MongoDB, Redis, React Native, Web3.js, IPFS"),
-]
-
-TIMELINE = [
-    ("2023 to now", "Full Stack AI Engineer, Tekrowe",
-     "Client platforms for government and private-sector clients in North America, Europe, the Gulf and Asia, often working from the client's office. Quarterly recognition award; I mentor junior engineers and give internal tech talks."),
-    ("2022–2023", "Technical Operations Lead, Google Developer Student Club, COMSATS",
-     "Ran the club's technical side and taught web, app and machine learning tracks."),
-    ("2022–2023", "Backend Developer, Authornate", "NestJS backend and React Native app for an NFT book marketplace."),
-    ("2022", "Backend and blockchain intern, Ideofuzion", "NestJS services, Hyperledger Fabric networks and Solidity contracts."),
-    ("2019–2022", "Freelance web developer", "Sites and apps for international clients, from React and Next.js front ends to Node.js and Laravel back ends and WooCommerce stores, including the servers, DNS and SSL behind them."),
-    ("2015–2016", "Security researcher, Bugcrowd", "Looked for and reported vulnerabilities in bug bounty programs."),
-]
-
-RANGE = [
-    ("Security", "Security researcher on Bugcrowd in 2015–2016. Audit logging and access control to NIST SP 800-53, secrets encrypted at rest, air-gapped deployments."),
-    ("AI", "Local LLMs served with vLLM, voice agents on LiveKit, retrieval with Qdrant, and TensorFlow Lite models running on the phone."),
-    ("Cloud and on-premises", "AWS and Azure in production, Docker and Kubernetes, Nginx, DNS and SSL, repeatable installs on networks with no internet, and a Proxmox home lab."),
-    ("Web and mobile", "React and Next.js front ends, NestJS microservices, and React Native apps for iOS and Android."),
-    ("Integrations", "Stripe, Authorize.net, DocuSign, Twilio, Active Directory, GPS hardware, and real-time updates over WebSockets."),
-    ("Blockchain", "Solidity contracts, Hyperledger Fabric networks, IPFS nodes, and NFT minting on Ethereum and Arweave."),
-    ("No-code and automation", "WordPress, WooCommerce, Elementor and Divi sites for clients, and n8n pipelines."),
-    ("Games", "Personal projects in Unity when I was a kid, which is where I first learned to build things."),
-]
-
-CERTS = [
-    "AWS Certified AI Practitioner",
-    "Red Hat DO188: Containers with Podman",
-    "Cisco: Introduction to Cybersecurity",
-    "Google Cloud: Create and Manage Cloud Resources",
-    "Google: Foundations of Project Management",
-]
+CERTS = ["AWS Certified AI Practitioner", "Red Hat DO188 Containers", "Cisco Introduction to Cybersecurity",
+         "Google Cloud Resources", "Google Project Management"]
 
 
 def esc(s):
-    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def project_html(i, p):
-    d = ALL[p["key"]]()
-    items = "\n".join(f"<li>{esc(b)}</li>" for b in p["built"])
-    return f"""
-<article class="project" id="{p['key']}" aria-labelledby="{p['key']}-h">
-  <h3 id="{p['key']}-h">{esc(p['title'])}</h3>
-  <p class="context">{esc(p['context'])} Built at Tekrowe.</p>
-  <p>{esc(p['problem'])}</p>
-  <figure class="figure">
-    <div class="frame">
-      {d.svg(p['key'], "diagram diagram-wide")}
-      {d.transposed().svg(p['key'] + '-v', "diagram diagram-tall")}
+DNAME = dict(DOMAINS)
+
+
+def domain_buttons():
+    out = []
+    for k, name in DOMAINS:
+        n = sum(1 for p in PROJECTS if k in p["domains"])
+        out.append(f'<li><button class="dom" type="button" data-d="{k}" aria-pressed="false">'
+                   f'<span class="dot" aria-hidden="true"></span><span class="dn">{esc(name)}</span>'
+                   f'<span class="cnt" aria-label="{n} projects">{n}</span></button></li>')
+    return "\n".join(out)
+
+
+def project_buttons():
+    out = []
+    for g, gname in GROUPS:
+        items = []
+        for p in PROJECTS:
+            if p["group"] != g:
+                continue
+            tags = " ".join(p["domains"])
+            year = f'<span class="yr">{esc(p["year"])}</span>' if p.get("year") else ""
+            items.append(f'<li><button class="proj" type="button" data-p="{p["key"]}" data-d="{tags}" '
+                         f'aria-haspopup="dialog" aria-controls="dlg-{p["key"]}">'
+                         f'<span class="pt">{esc(p["title"])}</span>{year}</button></li>')
+        out.append(f'<div class="pgroup"><h3>{esc(gname)}</h3><ul>{"".join(items)}</ul></div>')
+    return "\n".join(out)
+
+
+def dialogs():
+    out = []
+    for p in PROJECTS:
+        k = p["key"]
+        fig = ""
+        if k in ALL:
+            d = ALL[k]()
+            fig = (f'<div class="dfig">{d.svg(k, "diagram diagram-wide")}'
+                   f'{d.transposed().svg(k + "-v", "diagram diagram-tall")}</div>')
+        gname = dict(GROUPS)[p["group"]]
+        note = " Client not named under NDA." if p["group"] == "tekrowe" else ""
+        year = (", " + p["year"]) if p.get("year") else ""
+        built = ""
+        if p["built"]:
+            built = "<h3>What I built</h3><ul class=\"built\">" + "".join(f"<li>{esc(b)}</li>" for b in p["built"]) + "</ul>"
+        tags = "".join(f'<li>{esc(DNAME[d])}</li>' for d in p["domains"])
+        stack = "".join(f"<li>{esc(s)}</li>" for s in p["stack"])
+        link = f'<p class="repo"><a href="{p["link"]}">View the code on GitHub</a></p>' if p.get("link") else ""
+        out.append(f"""<dialog class="panel" id="dlg-{k}" aria-labelledby="dlg-{k}-h">
+  <div class="panel-inner">
+    <div class="panel-top">
+      <p class="pmeta">{esc(gname)}{esc(year)}.{note}</p>
+      <button class="close" type="button" data-close>Close</button>
     </div>
-  </figure>
-  <h4>What I built</h4>
-  <ul class="built">
-{items}
-  </ul>
-  <p class="stack">Built with {esc(p['stack'])}.</p>
-</article>"""
+    <h2 id="dlg-{k}-h">{esc(p['full'])}</h2>
+    <ul class="tags" aria-label="Domains">{tags}</ul>
+    <p class="setting">{esc(p['setting'])}</p>
+    {fig}
+    {built}
+    <h3>Stack</h3>
+    <ul class="stack">{stack}</ul>
+    {link}
+  </div>
+</dialog>""")
+    return "\n".join(out)
 
 
 def page():
-    projects = "\n".join(project_html(i, p) for i, p in enumerate(PROJECTS))
-    oss = "\n".join(
-        f'<li><a href="{u}">{esc(n)}</a><p>{esc(d)}</p></li>' for n, u, d in OPEN_SOURCE
-    )
-    earlier = "\n".join(
-        f'<li><span class="when">{esc(y)}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p><p class="stack">Built with {esc(s)}.</p></div></li>'
-        for y, t, d, s in EARLIER
-    )
-    timeline = "\n".join(
-        f'<li><span class="when">{esc(y)}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>'
-        for y, t, d in TIMELINE
-    )
+    path = "\n".join(f'<li><span class="py">{esc(y)}</span><span class="pd">{esc(t)}</span></li>' for y, t in PATH)
     certs = "\n".join(f"<li>{esc(c)}</li>" for c in CERTS)
-    rng = "\n".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in RANGE)
-
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Ahmed, Full-Spectrum Solutions Architect</title>
-<meta name="description" content="Full-Spectrum Solutions Architect in Islamabad. Security, blockchain, cloud and on-premises infrastructure, web and mobile, and AI. Designs whole systems and learns new stacks fast.">
-<meta property="og:title" content="Muhammad Ahmed, Full-Spectrum Solutions Architect">
-<meta property="og:description" content="I learn new technology fast and design the whole system. Security, blockchain, infrastructure, web, mobile and AI.">
+<title>Muhammad Ahmed, Cross-Domain Systems Architect</title>
+<meta name="description" content="Muhammad Ahmed, Cross-Domain Systems Architect in Islamabad. An interactive map of systems built across security, AI, cloud and on-prem infrastructure, web, mobile, blockchain, no-code and games.">
+<meta property="og:title" content="Muhammad Ahmed, Cross-Domain Systems Architect">
+<meta property="og:description" content="Eight domains, sixteen projects, one map. Pick a domain to see what I've built with it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://th3un1qu3m4n.github.io/">
-<meta name="theme-color" content="#1B2027">
+<meta name="theme-color" content="#0F1626">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="name" href="#top">Muhammad Ahmed <span class="role">Full-Spectrum Solutions Architect</span></a>
-  <nav aria-label="Sections">
-    <a href="#range">Range</a>
-    <a href="#work">Work</a>
-    <a href="#open-source">Open source</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<a class="skip" href="#map">Skip to the map</a>
+<header class="top">
+  <a class="brand" href="#">Muhammad Ahmed <span>Cross-Domain Systems Architect</span></a>
+  <nav aria-label="Links"><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a><a href="#contact" class="btn-sm">Contact</a></nav>
 </header>
 
-<main id="main">
-<section class="intro" id="top">
-  <h1>I learn new technology fast and design the whole system.</h1>
-  <p class="lede">I'm a Full-Spectrum Solutions Architect in Islamabad, and I've worked across more fields than most: games in Unity as a kid, bug bounties on Bugcrowd, blockchain apps, WordPress stores, web and mobile products, cloud and air-gapped infrastructure, and AI. At Tekrowe I sit with the client, design the system and build it end to end.</p>
-  <p>AI tools let me get productive in an unfamiliar stack in days rather than months. I still read, test and own everything I ship. I'm open to remote roles.</p>
-  <p class="links"><a href="{LI}">LinkedIn</a> <a href="{GH}">GitHub</a> <a href="{GH_WORK}">GitHub at Tekrowe</a></p>
+<main>
+<section class="hero">
+  <h1>I design and build whole systems, whatever the domain.</h1>
+  <p class="lede">Pick a domain to see what I've built with it. Open any project for its system diagram.</p>
 </section>
 
-<section id="range" aria-labelledby="range-h">
-  <h2 id="range-h">Range</h2>
-  <p>Fields I've built real things in, and what I did there.</p>
-  <dl class="range">
-{rng}
-  </dl>
+<section class="map" id="map" aria-label="Map of domains and projects">
+  <svg class="links" aria-hidden="true"></svg>
+  <div class="col cdom">
+    <h2>Domains</h2>
+    <ul class="doms">
+{domain_buttons()}
+    </ul>
+    <button class="reset" type="button" hidden>Show all projects</button>
+  </div>
+  <div class="col cproj">
+    <h2>Projects</h2>
+{project_buttons()}
+  </div>
 </section>
+<p class="note">Client projects were built at Tekrowe and are under NDA, so they're shown as system diagrams rather than screenshots.</p>
 
-<section id="work" aria-labelledby="work-h">
-  <h2 id="work-h">Work at Tekrowe</h2>
-  <p>These are client projects I built at Tekrowe since 2023. They're under NDA, so the clients aren't named and there are no screenshots. Each one is shown as the system I built instead.</p>
-  <p class="legend"><span class="key-flow" aria-hidden="true"></span>The main data path <span class="key-zone" aria-hidden="true"></span>A security boundary, such as an air-gapped network</p>
-  {projects}
-</section>
-
-<section id="open-source" aria-labelledby="oss-h">
-  <h2 id="oss-h">Open source</h2>
-  <ul class="oss">
-{oss}
-  </ul>
-</section>
-
-<section id="earlier" aria-labelledby="earlier-h">
-  <h2 id="earlier-h">Earlier projects</h2>
-  <ol class="dated" reversed>
-{earlier}
-  </ol>
-</section>
-
-<section id="experience" aria-labelledby="exp-h">
-  <h2 id="exp-h">Experience</h2>
-  <ol class="dated">
-{timeline}
-  </ol>
-  <p class="edu">BS in Computer Science, COMSATS University Islamabad, 2023.</p>
-</section>
-
-<section id="recommendation" aria-labelledby="rec-h">
+<section class="band" aria-labelledby="rec-h">
   <h2 id="rec-h">Recommended by</h2>
-  <p>Both are security professionals who mentored me and have recommended my work on LinkedIn.</p>
   <ul class="people">
-    <li>
-      <h3><a href="https://www.linkedin.com/in/osama-mahmood/">Osama Mahmood</a></h3>
-      <p>Senior Security and Threat Response Engineer at Catawiki in Amsterdam, previously Cyber Security Lead at the fintech Tabby. OSCP+.</p>
-    </li>
-    <li>
-      <h3><a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a></h3>
-      <p>System Analyst at Pakistan's Ministry of Federal Education and Professional Training. ISO 27001 Lead Auditor, CEH, CHFI, CompTIA CySA+.</p>
-    </li>
+    <li><a href="https://www.linkedin.com/in/osama-mahmood/">Osama Mahmood</a><span>Senior Security and Threat Response Engineer, Catawiki, Amsterdam. Formerly Cyber Security Lead, Tabby. OSCP+.</span></li>
+    <li><a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a><span>System Analyst, Ministry of Federal Education and Professional Training. ISO 27001 Lead Auditor, CEH, CHFI, CySA+.</span></li>
   </ul>
+  <p class="sub">Security professionals who mentored me and recommend my work on LinkedIn.</p>
 </section>
 
-<section id="certifications" aria-labelledby="cert-h">
+<section class="band" aria-labelledby="path-h">
+  <h2 id="path-h">Path</h2>
+  <ol class="path">
+{path}
+  </ol>
+</section>
+
+<section class="band" aria-labelledby="cert-h">
   <h2 id="cert-h">Certifications</h2>
-  <ul class="certs">
+  <ul class="badges">
 {certs}
   </ul>
 </section>
 
-<section id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h">Contact</h2>
-  <p>The quickest way to reach me is a message on <a href="{LI}">LinkedIn</a>. My code is on <a href="{GH}">GitHub</a>, and my Tekrowe work account is <a href="{GH_WORK}">mahmed-tekrowe</a>.</p>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Have a system to design?</h2>
+  <p>I'm open to remote roles. The quickest way to reach me is LinkedIn.</p>
+  <p class="cta"><a class="btn" href="{LI}">Message me on LinkedIn</a><a class="btn ghost" href="{GH}">See my code</a></p>
 </section>
 </main>
 
-<footer class="site-footer">
-  <p>© 2026 Muhammad Ahmed. Plain HTML and CSS, published with GitHub Actions.</p>
-</footer>
+<footer class="foot"><p>© 2026 Muhammad Ahmed. Plain HTML, CSS and a little JavaScript, published with GitHub Actions.</p></footer>
+
+{dialogs()}
+
+<script src="map.js" defer></script>
 </body>
 </html>
 """
 
 
-CSS = """
+CSS = r"""
 :root {
-  --bg: #1B2027;
-  --raised: #222831;
-  --line: #46505D;
-  --edge: #66717F;
-  --text: #E4E1D8;
-  --muted: #9AA3AE;
-  --signal: #E9B44C;
-  --measure: 40rem;
-  --wide: 52rem;
+  --bg: #0F1626;
+  --panel: #18223A;
+  --panel-2: #1E2A46;
+  --line: #2C3A56;
+  --text: #E6E9F0;
+  --muted: #8B96AD;
+  --signal: #F2B84B;
+  --display: "Unbounded", "Onest", system-ui, sans-serif;
+  --body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  font-feature-settings: "kern", "liga";
-  text-rendering: optimizeLegibility;
-}
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
-.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--text); color: var(--bg); padding: 0.4rem 0.8rem; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--signal); color: var(--bg); padding: 0.4rem 0.8rem; z-index: 10; }
 .skip:focus { left: 0.5rem; }
+button { font: inherit; color: inherit; }
 
-.site-header, main, .site-footer { width: min(var(--wide), 100% - 2.5rem); margin-inline: auto; }
-.site-header { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: baseline; padding: 1.75rem 0 0; }
-.site-header .name { font-weight: 600; text-decoration: none; }
-.site-header .role { font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; color: var(--muted); }
-.site-header nav a { text-decoration: none; }
-.site-header nav a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--signal); }
+.top, main, .foot { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 0; }
+.brand { text-decoration: none; font-weight: 600; }
+.brand span { color: var(--muted); font-weight: 400; margin-left: 0.5rem; }
+.top nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9375rem; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--text); }
+.top nav .btn-sm { color: var(--bg); background: var(--signal); padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 600; }
+.top nav .btn-sm:hover { color: var(--bg); filter: brightness(1.08); }
 
-main > section { max-width: var(--measure); }
-main > section + section { margin-top: 6rem; }
-#work { max-width: none; }
-#work > p, #work > h2 { max-width: var(--measure); }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 2rem; max-width: 46rem; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1rem + 3.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
+.lede { color: var(--muted); font-size: 1.125rem; margin: 0; max-width: 34rem; }
 
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.375rem); letter-spacing: -0.025em; line-height: 1.05; max-width: 15ch; font-weight: 700; }
-h2 { font-size: 1.625rem; letter-spacing: -0.012em; margin-bottom: 1.25rem; }
-h3 { font-size: 1.3125rem; letter-spacing: -0.008em; }
-h4 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
-p { margin: 0 0 1rem; text-wrap: pretty; }
+/* Map */
+.map { position: relative; display: grid; grid-template-columns: 15rem 1fr 22rem; gap: 0; padding: 1.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.map .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.col { position: relative; z-index: 1; }
+.cdom { grid-column: 1; display: flex; flex-direction: column; }
+.cdom .doms { flex: 1; display: flex; flex-direction: column; justify-content: space-around; max-height: 46rem; }
+.doms li + li { margin-top: 0.4rem; }
+.cproj { grid-column: 3; }
+.col > h2, .pgroup h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
+.pgroup + .pgroup { margin-top: 1.1rem; }
+.map ul { list-style: none; margin: 0; padding: 0; }
+.pgroup li + li { margin-top: 0.4rem; }
 
-.intro { padding: clamp(4rem, 10vw, 7.5rem) 0 0; }
-.intro h1 { margin-bottom: 1.75rem; }
-.lede { font-size: 1.1875rem; line-height: 1.55; }
-.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.75rem; font-weight: 500; }
+.dom, .proj { width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left; cursor: pointer; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; transition: opacity 0.2s, border-color 0.2s, background 0.2s; }
+.dom { padding: 0.6rem 0.8rem; font-weight: 600; }
+.proj { padding: 0.5rem 0.75rem; font-size: 0.9375rem; justify-content: space-between; }
+.dom .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); flex: none; transition: background 0.2s, box-shadow 0.2s; }
+.dom .dn { flex: 1; }
+.dom .cnt, .proj .yr { color: var(--muted); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dom:hover, .proj:hover { border-color: #46557A; }
+.dom.on { border-color: var(--signal); }
+.dom.on .dot { background: var(--signal); box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.18); }
+.proj.on { border-color: var(--signal); background: #26304D; }
+.map.filtering .proj:not(.on), .map.filtering .dom:not(.on) { opacity: 0.38; }
+.reset { margin-top: 0.9rem; background: none; border: 0; color: var(--signal); cursor: pointer; padding: 0; font-size: 0.9375rem; }
 
-.legend { color: var(--muted); font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
-.key-flow { display: inline-block; width: 1.75rem; height: 2px; background: var(--signal); }
-.key-zone { display: inline-block; width: 1.75rem; height: 0.9rem; border: 1.5px dashed var(--signal); border-radius: 3px; margin-left: 1rem; opacity: 0.8; }
+.lk { fill: none; stroke: var(--line); stroke-width: 1.2; transition: stroke 0.2s, opacity 0.2s; }
+.lk.on { stroke: var(--signal); stroke-width: 1.6; }
+.map.filtering .lk:not(.on) { opacity: 0.25; }
+.map.drawing .lk { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 0.9s ease-out forwards; animation-delay: var(--delay); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
 
-.project { margin-top: 4.5rem; }
-.project > :not(.figure) { max-width: var(--measure); }
-.project h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-.context { color: var(--muted); margin-bottom: 1rem; }
-.figure { margin: 1.75rem 0 0.5rem; }
-.frame { border: 1px solid #2E3540; border-radius: 6px; background: #1E242C; padding: 0.25rem; }
+.note { color: var(--muted); font-size: 0.9375rem; margin: 0.9rem 0 0; }
+
+/* Lower sections */
+.band { margin-top: 5rem; }
+.band h2, .contact h2 { font-family: var(--display); font-weight: 500; font-size: 1.375rem; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.people li { padding: 1.1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.people a { display: block; font-weight: 600; text-decoration-color: var(--signal); text-underline-offset: 0.2em; margin-bottom: 0.3rem; }
+.people span { color: var(--muted); font-size: 0.9375rem; }
+.sub { color: var(--muted); font-size: 0.9375rem; margin: 0.8rem 0 0; }
+
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.path li { padding: 1rem 1rem 0 0; position: relative; }
+.path li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--signal); }
+.path li:last-child::before { background: var(--signal); }
+.py { display: block; font-family: var(--display); font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.25rem; }
+.pd { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; display: block; }
+
+.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.badges li { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9375rem; background: var(--panel); }
+
+.contact { margin-top: 5rem; padding: clamp(1.75rem, 5vw, 3rem); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.contact p { color: var(--muted); margin: 0 0 1.5rem; }
+.contact .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+.btn { display: inline-block; padding: 0.75rem 1.25rem; border-radius: 999px; background: var(--signal); color: var(--bg); font-weight: 600; text-decoration: none; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: none; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: #46557A; filter: none; }
+.foot { padding: 3rem 0; color: var(--muted); font-size: 0.875rem; }
+
+/* Project panel */
+.panel { width: min(52rem, 100% - 2rem); max-height: min(90vh, 60rem); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); }
+.panel::backdrop { background: rgba(8, 12, 22, 0.72); }
+.panel[open] { animation: rise 0.22s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.panel-inner { padding: 1.5rem clamp(1.25rem, 4vw, 2.25rem) 2rem; }
+.panel-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.pmeta { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.close { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer; font-size: 0.875rem; }
+.close:hover { border-color: #46557A; }
+.panel h2 { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 1rem + 1.2vw, 1.625rem); line-height: 1.2; margin: 0 0 0.8rem; letter-spacing: -0.01em; }
+.panel h3 { font-size: 0.875rem; color: var(--muted); font-weight: 500; margin: 1.5rem 0 0.5rem; }
+.tags, .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li { font-size: 0.8125rem; color: var(--signal); border: 1px solid rgba(242, 184, 75, 0.45); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.stack li { font-size: 0.875rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.55rem; }
+.setting { margin: 1rem 0 0; max-width: 40rem; }
+.dfig { margin-top: 1.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem; }
+.built { margin: 0; padding-left: 1.1rem; }
+.built li { margin-bottom: 0.35rem; }
+.built li::marker { color: var(--signal); }
+.repo { margin: 1.5rem 0 0; }
+.repo a { color: var(--signal); font-weight: 600; text-underline-offset: 0.2em; }
+
 .diagram { display: block; width: 100%; height: auto; }
-.diagram-tall { display: none; max-width: 26rem; margin-inline: auto; }
+.diagram-tall { display: none; max-width: 24rem; margin-inline: auto; }
+.dg-node { fill: var(--panel-2); stroke: #3B4A6B; stroke-width: 1.25; }
+.dg-label { fill: var(--text); font-size: 13.5px; font-weight: 600; }
+.dg-sub { fill: var(--muted); font-size: 11.5px; }
+.dg-edge { fill: none; stroke: #5B6A8A; stroke-width: 1.25; }
+.dg-flow { stroke: var(--signal); stroke-width: 1.75; }
+.dg-head { fill: #5B6A8A; }
+.dg-head-flow { fill: var(--signal); }
+.dg-zone { fill: rgba(242, 184, 75, 0.04); stroke: var(--signal); stroke-width: 1.25; stroke-dasharray: 5 5; opacity: 0.85; }
+.dg-zone-label { fill: var(--signal); font-size: 12px; font-weight: 500; }
+
+@media (max-width: 60rem) {
+  .map { grid-template-columns: 1fr; padding: 1.25rem; }
+  .map .links { display: none; }
+  .cdom, .cproj { grid-column: 1; }
+  .cproj { margin-top: 1.5rem; }
+  .cdom .doms { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.45rem; justify-content: flex-start; }
+  .doms li + li { margin-top: 0; }
+  .dom { width: auto; padding: 0.4rem 0.75rem; font-size: 0.9375rem; }
+  .map.filtering .proj:not(.on) { display: none; }
+  .map.filtering .pgroup:not(:has(.proj.on)) { display: none; }
+  .map.filtering .dom:not(.on) { opacity: 0.6; }
+  .people { grid-template-columns: 1fr; }
+  .path { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line); margin-left: 0.3rem; }
+  .path li { padding: 0 0 1.25rem 1.25rem; }
+  .path li::before { top: 0.35rem; left: -6px; }
+}
 @media (max-width: 40rem) {
+  .brand span { display: block; margin: 0.1rem 0 0; }
+  .panel { width: 100%; max-width: 100%; max-height: 100%; height: 100%; margin: 0; border-radius: 0; border: 0; }
   .diagram-wide { display: none; }
   .diagram-tall { display: block; }
 }
-.built { margin: 0; padding-left: 1.1rem; }
-.built li { margin-bottom: 0.45rem; padding-left: 0.25rem; }
-.built li::marker { color: var(--muted); }
-.stack { color: var(--muted); font-size: 0.9375rem; margin-top: 1rem; }
-
-.dg-node { fill: var(--raised); stroke: var(--line); stroke-width: 1.25; }
-.dg-label { fill: var(--text); font-size: 13.5px; font-weight: 600; }
-.dg-sub { fill: var(--muted); font-size: 11.5px; }
-.dg-edge { fill: none; stroke: var(--edge); stroke-width: 1.25; }
-.dg-flow { stroke: var(--signal); stroke-width: 1.75; }
-.dg-head { fill: var(--edge); }
-.dg-head-flow { fill: var(--signal); }
-.dg-zone { fill: none; stroke: var(--signal); stroke-width: 1.25; stroke-dasharray: 5 5; opacity: 0.75; }
-.dg-zone-label { fill: var(--signal); font-size: 12px; font-weight: 500; }
-
-.oss { list-style: none; margin: 0; padding: 0; }
-.oss li { margin-bottom: 1.5rem; }
-.oss a { font-weight: 600; font-size: 1.125rem; }
-.oss p { margin: 0.25rem 0 0; color: var(--muted); }
-
-.dated { list-style: none; margin: 0; padding: 0; }
-.dated li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1.5rem; padding: 1.1rem 0; border-top: 1px solid #2E3540; }
-.dated li:last-child { border-bottom: 1px solid #2E3540; }
-.dated .when { color: var(--muted); font-size: 0.9375rem; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
-.dated h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
-.dated p { margin: 0; }
-.dated .stack { margin-top: 0.4rem; }
-.edu { margin-top: 1.5rem; color: var(--muted); }
-
-.range { margin: 0; }
-.range div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.5rem; padding: 0.9rem 0; border-top: 1px solid #2E3540; }
-.range div:last-child { border-bottom: 1px solid #2E3540; }
-.range dt { font-weight: 600; }
-.range dd { margin: 0; }
-
-.people { list-style: none; margin: 0; padding: 0; }
-.people li { padding: 1.1rem 0; border-top: 1px solid #2E3540; }
-.people li:last-child { border-bottom: 1px solid #2E3540; }
-.people h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
-.people p { margin: 0; color: var(--muted); }
-
-.certs { margin: 0; padding-left: 1.1rem; }
-.certs li { margin-bottom: 0.35rem; }
-.certs li::marker { color: var(--muted); }
-
-.site-footer { padding: 6rem 0 3rem; color: var(--muted); font-size: 0.875rem; }
-
-@media (max-width: 34rem) {
-  body { font-size: 1rem; }
-  .lede { font-size: 1.0625rem; }
-  .dated li, .range div { grid-template-columns: 1fr; }
-  .range dt { margin-bottom: 0.2rem; }
-  .site-header .role { display: block; margin: 0.15rem 0 0; }
-  .dated .when { padding: 0 0 0.2rem; }
-  main > section + section { margin-top: 4.5rem; }
-  .project { margin-top: 3.5rem; }
-  .key-zone { margin-left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .map.drawing .lk { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .panel[open] { animation: none; }
+  .dom, .proj, .lk { transition: none; }
 }
 """
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1B2027"/><rect x="5" y="9" width="9" height="14" rx="1.5" fill="none" stroke="#E4E1D8" stroke-width="2"/><rect x="18" y="9" width="9" height="14" rx="1.5" fill="none" stroke="#E4E1D8" stroke-width="2"/><path d="M14 16h4" stroke="#E9B44C" stroke-width="2.5"/></svg>
+JS = r"""
+(() => {
+  const map = document.querySelector('.map');
+  const svg = map.querySelector('.links');
+  const doms = [...map.querySelectorAll('.dom')];
+  const projs = [...map.querySelectorAll('.proj')];
+  const reset = map.querySelector('.reset');
+  const NS = 'http://www.w3.org/2000/svg';
+  let pinned = null;
+  let drawn = false;
+
+  function draw() {
+    svg.innerHTML = '';
+    if (getComputedStyle(svg).display === 'none') return;
+    const box = map.getBoundingClientRect();
+    let i = 0;
+    projs.forEach(p => {
+      const pr = p.getBoundingClientRect();
+      p.dataset.d.split(' ').forEach(d => {
+        const dom = map.querySelector(`.dom[data-d="${d}"]`);
+        const dr = dom.getBoundingClientRect();
+        const x1 = dr.right - box.left, y1 = dr.top + dr.height / 2 - box.top;
+        const x2 = pr.left - box.left, y2 = pr.top + pr.height / 2 - box.top;
+        const mx = (x1 + x2) / 2;
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+        path.setAttribute('class', 'lk');
+        path.dataset.d = d;
+        path.dataset.p = p.dataset.p;
+        svg.appendChild(path);
+        if (!drawn) {
+          path.style.setProperty('--len', path.getTotalLength());
+          path.style.setProperty('--delay', `${i * 18}ms`);
+        }
+        i++;
+      });
+    });
+    if (!drawn) {
+      map.classList.add('drawing');
+      setTimeout(() => map.classList.remove('drawing'), 1600 + i * 18);
+      drawn = true;
+    }
+    apply(pinned);
+  }
+
+  function apply(state) {
+    const on = state || {};
+    map.classList.toggle('filtering', !!state);
+    doms.forEach(b => b.classList.toggle('on', !!state && (on.d ? b.dataset.d === on.d : (on.ds || []).includes(b.dataset.d))));
+    projs.forEach(b => b.classList.toggle('on', !!state && (on.d ? b.dataset.d.split(' ').includes(on.d) : b.dataset.p === on.p)));
+    svg.querySelectorAll('.lk').forEach(l => l.classList.toggle('on', !!state && (on.d ? l.dataset.d === on.d : l.dataset.p === on.p)));
+    doms.forEach(b => b.setAttribute('aria-pressed', pinned && pinned.d === b.dataset.d ? 'true' : 'false'));
+    reset.hidden = !pinned;
+  }
+
+  doms.forEach(b => {
+    const d = b.dataset.d;
+    b.addEventListener('mouseenter', () => { if (!pinned) apply({ d }); });
+    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('click', () => { pinned = pinned && pinned.d === d ? null : { d }; apply(pinned); });
+  });
+  projs.forEach(b => {
+    const p = b.dataset.p, ds = b.dataset.d.split(' ');
+    b.addEventListener('mouseenter', () => { if (!pinned) apply({ p, ds }); });
+    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('click', () => {
+      const dlg = document.getElementById('dlg-' + p);
+      if (dlg && dlg.showModal) { dlg.dataset.opener = p; dlg.showModal(); }
+    });
+  });
+  reset.addEventListener('click', () => { pinned = null; apply(null); });
+
+  document.querySelectorAll('dialog.panel').forEach(dlg => {
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      const b = map.querySelector(`.proj[data-p="${dlg.dataset.opener}"]`);
+      if (b) b.focus();
+    });
+  });
+
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+})();
+"""
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0F1626"/><circle cx="9" cy="10" r="3" fill="#E6E9F0"/><circle cx="9" cy="22" r="3" fill="#E6E9F0"/><circle cx="23" cy="16" r="3.5" fill="#F2B84B"/><path d="M12 10 C17 10 17 16 20 16 M12 22 C17 22 17 16 20 16" stroke="#F2B84B" stroke-width="1.6" fill="none"/></svg>
 """
 
 NOT_FOUND = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found, Muhammad Ahmed</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css"></head>
-<body><main id="main"><section class="intro"><h1>This page doesn't exist.</h1>
-<p class="lede">The address may be from my old portfolio. Everything is on the <a href="/">home page</a> now.</p></section></main></body></html>
+<body><main><section class="hero"><h1>This page doesn't exist.</h1>
+<p class="lede">The address may be from my old portfolio. <a href="/">Go to the map</a>.</p></section></main></body></html>
 """
 
-with open(os.path.join(OUT, "index.html"), "w") as f:
-    f.write(page())
-with open(os.path.join(OUT, "styles.css"), "w") as f:
-    f.write(CSS.strip() + "\n")
-with open(os.path.join(OUT, "favicon.svg"), "w") as f:
-    f.write(FAVICON)
-with open(os.path.join(OUT, "404.html"), "w") as f:
-    f.write(NOT_FOUND)
+for name, content in [("index.html", page()), ("styles.css", CSS.strip() + "\n"), ("map.js", JS.strip() + "\n"),
+                      ("favicon.svg", FAVICON), ("404.html", NOT_FOUND)]:
+    with open(os.path.join(OUT, name), "w") as f:
+        f.write(content)
 print("built")
