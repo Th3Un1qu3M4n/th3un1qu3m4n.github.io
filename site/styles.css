@@ -31,6 +31,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header, main, .site-footer { width: min(var(--wide), 100% - 2.5rem); margin-inline: auto; }
 .site-header { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: baseline; padding: 1.75rem 0 0; }
 .site-header .name { font-weight: 600; text-decoration: none; }
+.site-header .role { font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; color: var(--muted); }
 .site-header nav a { text-decoration: none; }
 .site-header nav a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--signal); }
@@ -120,6 +121,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   .lede { font-size: 1.0625rem; }
   .dated li, .range div { grid-template-columns: 1fr; }
   .range dt { margin-bottom: 0.2rem; }
+  .site-header .role { display: block; margin: 0.15rem 0 0; }
   .dated .when { padding: 0 0 0.2rem; }
   main > section + section { margin-top: 4.5rem; }
   .project { margin-top: 3.5rem; }
