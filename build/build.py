@@ -123,11 +123,11 @@ PROJECTS = [
          domains=["infra"],
          setting="A Proxmox server running Home Assistant, camera monitoring and Ubuntu services, with ESP8266 home automation.",
          built=[], stack=["Proxmox", "Home Assistant", "ESP8266", "Ubuntu"]),
-    dict(key="bugcrowd", group="earlier", title="Bug bounties on Bugcrowd", year="2015–16",
-         full="Security research on Bugcrowd",
+    dict(key="bugcrowd", group="earlier", title="Bug hunting for fun", year="2015–16",
+         full="Bug hunting on Bugcrowd, self-taught",
          domains=["security"],
-         setting="Looked for and reported vulnerabilities in bug bounty programs. This is where I learned to think about how systems break.",
-         built=[], stack=["Web security"]),
+         setting="In my own time, for fun and to learn, I hunted for bugs in Bugcrowd's public programs. It's where I started thinking about how systems break before designing how they work.",
+         built=[], stack=["Web security", "Self-taught"]),
     dict(key="unity", group="earlier", title="Unity games",
          full="Games in Unity",
          domains=["games"],
@@ -167,7 +167,7 @@ TEASERS = {
     "soldeploy": "Python tool for Ethereum contracts",
     "sites": "From WordPress stores to React apps",
     "homelab": "Proxmox and Home Assistant",
-    "bugcrowd": "Finding and reporting vulnerabilities",
+    "bugcrowd": "Self-taught, on Bugcrowd",
     "unity": "Where it all started",
 }
 
@@ -193,7 +193,7 @@ def kinds(p):
 GROUPS = [("tekrowe", "Built at Tekrowe"), ("oss", "Open source"), ("earlier", "Earlier and personal")]
 
 PATH = [
-    ("2015", "Security researcher, Bugcrowd"),
+    ("2015", "Started hunting bugs on Bugcrowd, for fun and to learn"),
     ("2019", "Freelance web developer"),
     ("2022", "Intern at Ideofuzion, then backend developer at Authornate; lead at Google Developer Student Club"),
     ("2023", "BS Computer Science, COMSATS; joined Tekrowe as Full Stack AI Engineer"),
