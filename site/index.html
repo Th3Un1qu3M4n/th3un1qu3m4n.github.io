@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ahmed, full-stack engineer</title>
+<meta name="description" content="Full-stack engineer in Islamabad building secure web and mobile products: payment and document integrations, audit-ready platforms and on-premises AI. NestJS, React, React Native, AWS.">
+<meta property="og:title" content="Muhammad Ahmed, full-stack engineer">
+<meta property="og:description" content="Secure web and mobile products, end to end. Former Bugcrowd researcher, now at Tekrowe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://th3un1qu3m4n.github.io/">
+<meta name="theme-color" content="#1B2027">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="name" href="#top">Muhammad Ahmed</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#open-source">Open source</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="intro" id="top">
+  <h1>I build secure web and mobile products, end to end.</h1>
+  <p class="lede">I'm a full-stack engineer in Islamabad. I started out as a security researcher on Bugcrowd, spent three years freelancing for international clients, and since 2023 I've built platforms at Tekrowe for government and private-sector clients: payment and document-signing integrations, audit-ready case management, and AI that runs on the client's own servers.</p>
+  <p>Most of my work is in NestJS, React and React Native, on AWS and Azure. I'm open to remote roles.</p>
+  <p class="links"><a href="https://www.linkedin.com/in/th3un1qu3m4n/">LinkedIn</a> <a href="https://github.com/Th3Un1qu3M4n">GitHub</a> <a href="https://github.com/mahmed-tekrowe">GitHub at Tekrowe</a></p>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Work at Tekrowe</h2>
+  <p>These are client projects I built at Tekrowe since 2023. They're under NDA, so the clients aren't named and there are no screenshots. Each one is shown as the system I built instead.</p>
+  <p class="legend"><span class="key-flow" aria-hidden="true"></span>The main data path <span class="key-zone" aria-hidden="true"></span>A security boundary, such as an air-gapped network</p>
+  
+<article class="project" id="investigation" aria-labelledby="investigation-h">
+  <h3 id="investigation-h">Case management for aviation incident investigations</h3>
+  <p class="context">For a government aviation body. Built at Tekrowe.</p>
+  <p>Investigators needed one place to record incidents, attach evidence and agree on a final report, on a network with no internet access.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="0 2 760 260" role="img" aria-labelledby="investigation-t investigation-d" width="760" height="260" xmlns="http://www.w3.org/2000/svg">
+<title id="investigation-t">System diagram: case management for aviation incident investigations</title>
+<desc id="investigation-d">Inside an air-gapped network, investigators use a React app backed by a NestJS API and PostgreSQL. Reports are written in OnlyOffice. Evidence goes through a resumable upload service to a multi-process worker pool and into a versioned evidence store.</desc>
+<defs><marker id="investigation-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="investigation-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16" y="18" width="728" height="228" rx="6"/>
+<text class="dg-zone-label" x="30" y="40">Air-gapped network, NIST SP 800-53 controls</text>
+<path class="dg-edge" d="M182.0,88.0 L212.0,88.0" marker-end="url(#investigation-a)"/>
+<path class="dg-edge" d="M362.0,88.0 L392.0,88.0" marker-end="url(#investigation-a)"/>
+<path class="dg-edge" d="M107.0,112.0 L107.0,174.0" marker-end="url(#investigation-a)"/>
+<path class="dg-edge dg-flow" d="M287.0,112.0 L287.0,174.0" marker-end="url(#investigation-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,198.0 L392.0,198.0" marker-end="url(#investigation-f)"/>
+<path class="dg-edge dg-flow" d="M542.0,198.0 L572.0,198.0" marker-end="url(#investigation-f)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">React app</text>
+<text class="dg-sub" x="44" y="101">Investigators, admins</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="84">NestJS API</text>
+<text class="dg-sub" x="224" y="101">Roles, audit log</text>
+<rect class="dg-node" x="392.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="84">PostgreSQL</text>
+<text class="dg-sub" x="404" y="101">Case records</text>
+<rect class="dg-node" x="32.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="194">OnlyOffice</text>
+<text class="dg-sub" x="44" y="211">Reports, approvals</text>
+<rect class="dg-node" x="212.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="194">Evidence upload</text>
+<text class="dg-sub" x="224" y="211">Resumable, large files</text>
+<rect class="dg-node" x="392.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="194">Worker pool</text>
+<text class="dg-sub" x="404" y="211">Multi-process Node.js</text>
+<rect class="dg-node" x="572.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="194">Evidence store</text>
+<text class="dg-sub" x="584" y="211">Versioned files</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 394 430" role="img" aria-labelledby="investigation-v-t investigation-v-d" width="394" height="430" xmlns="http://www.w3.org/2000/svg">
+<title id="investigation-v-t">System diagram: case management for aviation incident investigations</title>
+<desc id="investigation-v-d">Inside an air-gapped network, investigators use a React app backed by a NestJS API and PostgreSQL. Reports are written in OnlyOffice. Evidence goes through a resumable upload service to a multi-process worker pool and into a versioned evidence store.</desc>
+<defs><marker id="investigation-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="investigation-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16.0" y="16.0" width="362.0" height="398.0" rx="6"/>
+<text class="dg-zone-label" x="30.0" y="38.0">Air-gapped network, NIST SP 800-53 controls</text>
+<path class="dg-edge" d="M107.0,110.0 L107.0,158.0" marker-end="url(#investigation-v-a)"/>
+<path class="dg-edge" d="M107.0,206.0 L107.0,254.0" marker-end="url(#investigation-v-a)"/>
+<path class="dg-edge" d="M182.0,86.0 L212.0,86.0" marker-end="url(#investigation-v-a)"/>
+<path class="dg-edge dg-flow" d="M182.0,182.0 L212.0,182.0" marker-end="url(#investigation-v-f)"/>
+<path class="dg-edge dg-flow" d="M287.0,206.0 L287.0,254.0" marker-end="url(#investigation-v-f)"/>
+<path class="dg-edge dg-flow" d="M287.0,302.0 L287.0,350.0" marker-end="url(#investigation-v-f)"/>
+<rect class="dg-node" x="32.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="82.0">React app</text>
+<text class="dg-sub" x="44.0" y="99.0">Investigators, admins</text>
+<rect class="dg-node" x="32.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="178.0">NestJS API</text>
+<text class="dg-sub" x="44.0" y="195.0">Roles, audit log</text>
+<rect class="dg-node" x="32.0" y="254.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="274.0">PostgreSQL</text>
+<text class="dg-sub" x="44.0" y="291.0">Case records</text>
+<rect class="dg-node" x="212.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="82.0">OnlyOffice</text>
+<text class="dg-sub" x="224.0" y="99.0">Reports, approvals</text>
+<rect class="dg-node" x="212.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="178.0">Evidence upload</text>
+<text class="dg-sub" x="224.0" y="195.0">Resumable, large files</text>
+<rect class="dg-node" x="212.0" y="254.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="274.0">Worker pool</text>
+<text class="dg-sub" x="224.0" y="291.0">Multi-process Node.js</text>
+<rect class="dg-node" x="212.0" y="350.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="370.0">Evidence store</text>
+<text class="dg-sub" x="224.0" y="387.0">Versioned files</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>Case registration with reference data that admins manage themselves, so a new incident type doesn't need a release.</li>
+<li>Resumable uploads on the TUS protocol for very large evidence files, processed by a multi-process Node.js worker pool.</li>
+<li>Report writing, version history and multi-stage approvals through an embedded OnlyOffice server.</li>
+<li>Audit logging and access control mapped to NIST SP 800-53, and a Docker-based install that can be repeated inside the air-gapped network.</li>
+  </ul>
+  <p class="stack">Built with NestJS, React, PostgreSQL, Docker, TUS, OnlyOffice.</p>
+</article>
+
+<article class="project" id="estimation" aria-labelledby="estimation-h">
+  <h3 id="estimation-h">On-premises AI that turns RFQ documents into estimates</h3>
+  <p class="context">For a company that bids on large projects. Built at Tekrowe.</p>
+  <p>Estimators were reading hundreds of documents for every bid by hand, and the documents were too sensitive to send to an outside AI service.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="0 2 760 260" role="img" aria-labelledby="estimation-t estimation-d" width="760" height="260" xmlns="http://www.w3.org/2000/svg">
+<title id="estimation-t">System diagram: on-premises AI for RFQ estimation</title>
+<desc id="estimation-d">RFQ emails and their attachments are ingested by a NestJS API, analysed by a FastAPI service and run through a local LLM served by vLLM. Estimators use a React app with Active Directory sign-in. Results are stored in PostgreSQL. Everything runs on the client&#x27;s own servers.</desc>
+<defs><marker id="estimation-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="estimation-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16" y="18" width="728" height="228" rx="6"/>
+<text class="dg-zone-label" x="30" y="40">On-premises: documents never leave the client&#x27;s servers</text>
+<path class="dg-edge dg-flow" d="M182.0,88.0 L212.0,88.0" marker-end="url(#estimation-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,88.0 L392.0,88.0" marker-end="url(#estimation-f)"/>
+<path class="dg-edge dg-flow" d="M542.0,88.0 L572.0,88.0" marker-end="url(#estimation-f)"/>
+<path class="dg-edge" d="M182.0,198.0 L212.0,198.0" marker-end="url(#estimation-a)"/>
+<path class="dg-edge" d="M287.0,174.0 L287.0,112.0" marker-end="url(#estimation-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,174.0" marker-end="url(#estimation-a)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">RFQ emails</text>
+<text class="dg-sub" x="44" y="101">With attachments</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="84">NestJS API</text>
+<text class="dg-sub" x="224" y="101">Projects, files</text>
+<rect class="dg-node" x="392.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="84">FastAPI service</text>
+<text class="dg-sub" x="404" y="101">Parsing, extraction</text>
+<rect class="dg-node" x="572.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="84">vLLM</text>
+<text class="dg-sub" x="584" y="101">Local LLM inference</text>
+<rect class="dg-node" x="32.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="194">Active Directory</text>
+<text class="dg-sub" x="44" y="211">Sign-in, roles</text>
+<rect class="dg-node" x="212.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="194">React app</text>
+<text class="dg-sub" x="224" y="211">Estimators</text>
+<rect class="dg-node" x="392.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="194">PostgreSQL</text>
+<text class="dg-sub" x="404" y="211">Structured estimates</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 394 430" role="img" aria-labelledby="estimation-v-t estimation-v-d" width="394" height="430" xmlns="http://www.w3.org/2000/svg">
+<title id="estimation-v-t">System diagram: on-premises AI for RFQ estimation</title>
+<desc id="estimation-v-d">RFQ emails and their attachments are ingested by a NestJS API, analysed by a FastAPI service and run through a local LLM served by vLLM. Estimators use a React app with Active Directory sign-in. Results are stored in PostgreSQL. Everything runs on the client&#x27;s own servers.</desc>
+<defs><marker id="estimation-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="estimation-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16.0" y="16.0" width="362.0" height="398.0" rx="6"/>
+<text class="dg-zone-label" x="30.0" y="38.0">On-premises: documents never leave the client&#x27;s servers</text>
+<path class="dg-edge dg-flow" d="M107.0,110.0 L107.0,158.0" marker-end="url(#estimation-v-f)"/>
+<path class="dg-edge dg-flow" d="M107.0,206.0 L107.0,254.0" marker-end="url(#estimation-v-f)"/>
+<path class="dg-edge dg-flow" d="M107.0,302.0 L107.0,350.0" marker-end="url(#estimation-v-f)"/>
+<path class="dg-edge" d="M287.0,110.0 L287.0,158.0" marker-end="url(#estimation-v-a)"/>
+<path class="dg-edge" d="M212.0,182.0 L182.0,182.0" marker-end="url(#estimation-v-a)"/>
+<path class="dg-edge" d="M182.0,278.0 L212.0,278.0" marker-end="url(#estimation-v-a)"/>
+<rect class="dg-node" x="32.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="82.0">RFQ emails</text>
+<text class="dg-sub" x="44.0" y="99.0">With attachments</text>
+<rect class="dg-node" x="32.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="178.0">NestJS API</text>
+<text class="dg-sub" x="44.0" y="195.0">Projects, files</text>
+<rect class="dg-node" x="32.0" y="254.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="274.0">FastAPI service</text>
+<text class="dg-sub" x="44.0" y="291.0">Parsing, extraction</text>
+<rect class="dg-node" x="32.0" y="350.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="370.0">vLLM</text>
+<text class="dg-sub" x="44.0" y="387.0">Local LLM inference</text>
+<rect class="dg-node" x="212.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="82.0">Active Directory</text>
+<text class="dg-sub" x="224.0" y="99.0">Sign-in, roles</text>
+<rect class="dg-node" x="212.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="178.0">React app</text>
+<text class="dg-sub" x="224.0" y="195.0">Estimators</text>
+<rect class="dg-node" x="212.0" y="254.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="274.0">PostgreSQL</text>
+<text class="dg-sub" x="224.0" y="291.0">Structured estimates</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>Ingestion of RFQ emails and their attachments, matched automatically to the right project.</li>
+<li>Extraction of technical, commercial and estimation data from PDFs, spreadsheets, specifications and drawings.</li>
+<li>Analysis across all of a project's documents together rather than one file at a time.</li>
+<li>A local LLM served with vLLM behind a FastAPI service, with Active Directory sign-in and per-project file access.</li>
+  </ul>
+  <p class="stack">Built with NestJS, React, PostgreSQL, Python, FastAPI, vLLM, Docker, Active Directory.</p>
+</article>
+
+<article class="project" id="automotive" aria-labelledby="automotive-h">
+  <h3 id="automotive-h">Microservices for an online car sales platform</h3>
+  <p class="context">For an automotive marketplace. Built at Tekrowe.</p>
+  <p>Taking a car sale from listing to signed contract and payment touches a lot of outside systems, and each part of the business moves at its own pace.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="16 48 722 200" role="img" aria-labelledby="automotive-t automotive-d" width="722" height="200" xmlns="http://www.w3.org/2000/svg">
+<title id="automotive-t">System diagram: microservices for an automotive sales platform</title>
+<desc id="automotive-d">A Next.js web app talks to a GraphQL gateway in front of ten to twelve NestJS services that exchange events over RabbitMQ. The services call Authorize.net for payments, DocuSign for contracts, Twilio and FCM for messages, and VinAudit for vehicle history.</desc>
+<defs><marker id="automotive-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="automotive-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M182.0,88.0 L212.0,88.0" marker-end="url(#automotive-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,88.0 L392.0,88.0" marker-end="url(#automotive-f)"/>
+<path class="dg-edge" d="M542.0,88.0 L572.0,88.0" marker-end="url(#automotive-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,148.0 L107.0,148.0 L107.0,184.0" marker-end="url(#automotive-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,148.0 L287.0,148.0 L287.0,184.0" marker-end="url(#automotive-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,148.0 L467.0,148.0 L467.0,184.0" marker-end="url(#automotive-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,148.0 L647.0,148.0 L647.0,184.0" marker-end="url(#automotive-a)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">Next.js web app</text>
+<text class="dg-sub" x="44" y="101">Buyers, dealers</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="84">GraphQL gateway</text>
+<text class="dg-sub" x="224" y="101">Permissions</text>
+<rect class="dg-node" x="392.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="84">NestJS services</text>
+<text class="dg-sub" x="404" y="101">10–12, split by domain</text>
+<rect class="dg-node" x="572.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="84">RabbitMQ</text>
+<text class="dg-sub" x="584" y="101">Async events</text>
+<rect class="dg-node" x="32.0" y="184.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="204">VinAudit</text>
+<text class="dg-sub" x="44" y="221">Vehicle history</text>
+<rect class="dg-node" x="212.0" y="184.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="204">Authorize.net</text>
+<text class="dg-sub" x="224" y="221">Payments</text>
+<rect class="dg-node" x="392.0" y="184.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="204">DocuSign</text>
+<text class="dg-sub" x="404" y="221">Contracts</text>
+<rect class="dg-node" x="572.0" y="184.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="204">Twilio and FCM</text>
+<text class="dg-sub" x="584" y="221">SMS, push</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 378 368" role="img" aria-labelledby="automotive-v-t automotive-v-d" width="378" height="368" xmlns="http://www.w3.org/2000/svg">
+<title id="automotive-v-t">System diagram: microservices for an automotive sales platform</title>
+<desc id="automotive-v-d">A Next.js web app talks to a GraphQL gateway in front of ten to twelve NestJS services that exchange events over RabbitMQ. The services call Authorize.net for payments, DocuSign for contracts, Twilio and FCM for messages, and VinAudit for vehicle history.</desc>
+<defs><marker id="automotive-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="automotive-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M91.0,64.0 L91.0,112.0" marker-end="url(#automotive-v-f)"/>
+<path class="dg-edge dg-flow" d="M91.0,160.0 L91.0,208.0" marker-end="url(#automotive-v-f)"/>
+<path class="dg-edge" d="M91.0,256.0 L91.0,304.0" marker-end="url(#automotive-v-a)"/>
+<path class="dg-edge" d="M166.0,232.0 L189.2,232.0 L189.2,40.0 L212.4,40.0" marker-end="url(#automotive-v-a)"/>
+<path class="dg-edge" d="M166.0,232.0 L189.2,232.0 L189.2,136.0 L212.4,136.0" marker-end="url(#automotive-v-a)"/>
+<path class="dg-edge" d="M166.0,232.0 L212.4,232.0" marker-end="url(#automotive-v-a)"/>
+<path class="dg-edge" d="M166.0,232.0 L189.2,232.0 L189.2,328.0 L212.4,328.0" marker-end="url(#automotive-v-a)"/>
+<rect class="dg-node" x="16.0" y="16.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="36.0">Next.js web app</text>
+<text class="dg-sub" x="28.0" y="53.0">Buyers, dealers</text>
+<rect class="dg-node" x="16.0" y="112.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="132.0">GraphQL gateway</text>
+<text class="dg-sub" x="28.0" y="149.0">Permissions</text>
+<rect class="dg-node" x="16.0" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="228.0">NestJS services</text>
+<text class="dg-sub" x="28.0" y="245.0">10–12, split by domain</text>
+<rect class="dg-node" x="16.0" y="304.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="324.0">RabbitMQ</text>
+<text class="dg-sub" x="28.0" y="341.0">Async events</text>
+<rect class="dg-node" x="212.4" y="16.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.36363636363637" y="36.0">VinAudit</text>
+<text class="dg-sub" x="224.36363636363637" y="53.0">Vehicle history</text>
+<rect class="dg-node" x="212.4" y="112.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.36363636363637" y="132.0">Authorize.net</text>
+<text class="dg-sub" x="224.36363636363637" y="149.0">Payments</text>
+<rect class="dg-node" x="212.4" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.36363636363637" y="228.0">DocuSign</text>
+<text class="dg-sub" x="224.36363636363637" y="245.0">Contracts</text>
+<rect class="dg-node" x="212.4" y="304.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.36363636363637" y="324.0">Twilio and FCM</text>
+<text class="dg-sub" x="224.36363636363637" y="341.0">SMS, push</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>A backend of 10–12 NestJS services with clear boundaries, behind a GraphQL gateway and talking to each other through RabbitMQ.</li>
+<li>Permission-based access for buyers, dealers and staff.</li>
+<li>Integrations with Authorize.net, DocuSign, Twilio, FCM, VinAudit and Google Places.</li>
+<li>A Next.js front end, deployed with Docker and Nginx on Azure VMs and on-premises servers.</li>
+  </ul>
+  <p class="stack">Built with NestJS, Next.js, GraphQL, RabbitMQ, PostgreSQL, Sequelize, Azure, Docker, Nginx.</p>
+</article>
+
+<article class="project" id="ridehailing" aria-labelledby="ridehailing-h">
+  <h3 id="ridehailing-h">Real-time ride-hailing platform</h3>
+  <p class="context">For a ride-hailing service. Built at Tekrowe.</p>
+  <p>Riders, drivers and dispatchers all need to see the same trip at the same moment, and pay without friction at the end of it.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="16 48 722 190" role="img" aria-labelledby="ridehailing-t ridehailing-d" width="722" height="190" xmlns="http://www.w3.org/2000/svg">
+<title id="ridehailing-t">System diagram: real-time ride-hailing platform</title>
+<desc id="ridehailing-d">Rider and driver apps built in React Native share live locations and trip status through Pusher. A NestJS API handles trips and pricing, finds nearby drivers with PostGIS, takes payments through Stripe and runs on AWS.</desc>
+<defs><marker id="ridehailing-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="ridehailing-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M182.0,88.0 L212.0,88.0" marker-end="url(#ridehailing-f)"/>
+<path class="dg-edge dg-flow" d="M182.0,198.0 L212.0,198.0" marker-end="url(#ridehailing-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,88.0 L392.0,88.0" marker-end="url(#ridehailing-f)"/>
+<path class="dg-edge" d="M542.0,88.0 L572.0,88.0" marker-end="url(#ridehailing-a)"/>
+<path class="dg-edge" d="M467.0,112.0 L467.0,174.0" marker-end="url(#ridehailing-a)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">Rider app</text>
+<text class="dg-sub" x="44" y="101">React Native</text>
+<rect class="dg-node" x="32.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="194">Driver app</text>
+<text class="dg-sub" x="44" y="211">React Native, live GPS</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="158.0" rx="3"/>
+<text class="dg-label" x="224" y="84">Pusher</text>
+<text class="dg-sub" x="224" y="101">Live trips and locations</text>
+<rect class="dg-node" x="392.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="84">NestJS API</text>
+<text class="dg-sub" x="404" y="101">Trips, pricing</text>
+<rect class="dg-node" x="572.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="84">PostGIS</text>
+<text class="dg-sub" x="584" y="101">Nearby drivers</text>
+<rect class="dg-node" x="392.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="194">Stripe</text>
+<text class="dg-sub" x="404" y="211">Cards and wallets</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 362 368" role="img" aria-labelledby="ridehailing-v-t ridehailing-v-d" width="362" height="368" xmlns="http://www.w3.org/2000/svg">
+<title id="ridehailing-v-t">System diagram: real-time ride-hailing platform</title>
+<desc id="ridehailing-v-d">Rider and driver apps built in React Native share live locations and trip status through Pusher. A NestJS API handles trips and pricing, finds nearby drivers with PostGIS, takes payments through Stripe and runs on AWS.</desc>
+<defs><marker id="ridehailing-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="ridehailing-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M91.0,64.0 L91.0,112.0" marker-end="url(#ridehailing-v-f)"/>
+<path class="dg-edge dg-flow" d="M271.0,64.0 L271.0,112.0" marker-end="url(#ridehailing-v-f)"/>
+<path class="dg-edge dg-flow" d="M91.0,160.0 L91.0,208.0" marker-end="url(#ridehailing-v-f)"/>
+<path class="dg-edge" d="M91.0,256.0 L91.0,304.0" marker-end="url(#ridehailing-v-a)"/>
+<path class="dg-edge" d="M166.0,232.0 L196.0,232.0" marker-end="url(#ridehailing-v-a)"/>
+<rect class="dg-node" x="16.0" y="16.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="36.0">Rider app</text>
+<text class="dg-sub" x="28.0" y="53.0">React Native</text>
+<rect class="dg-node" x="196.0" y="16.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="208.0" y="36.0">Driver app</text>
+<text class="dg-sub" x="208.0" y="53.0">React Native, live GPS</text>
+<rect class="dg-node" x="16.0" y="112.0" width="330.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="132.0">Pusher</text>
+<text class="dg-sub" x="28.0" y="149.0">Live trips and locations</text>
+<rect class="dg-node" x="16.0" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="228.0">NestJS API</text>
+<text class="dg-sub" x="28.0" y="245.0">Trips, pricing</text>
+<rect class="dg-node" x="16.0" y="304.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="324.0">PostGIS</text>
+<text class="dg-sub" x="28.0" y="341.0">Nearby drivers</text>
+<rect class="dg-node" x="196.0" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="208.0" y="228.0">Stripe</text>
+<text class="dg-sub" x="208.0" y="245.0">Cards and wallets</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>Rider and driver apps for iOS and Android in React Native, with live ride tracking.</li>
+<li>A real-time admin portal in React.</li>
+<li>Geospatial driver matching with PostgreSQL and PostGIS.</li>
+<li>Stripe payments with cards, Apple Pay and Google Pay, running in production on AWS (EC2, RDS, S3, load balancer, Certificate Manager).</li>
+  </ul>
+  <p class="stack">Built with NestJS, React, React Native, PostgreSQL, PostGIS, TypeORM, Stripe, Pusher, AWS.</p>
+</article>
+
+<article class="project" id="voice" aria-labelledby="voice-h">
+  <h3 id="voice-h">Voice AI agents that answer from live business data</h3>
+  <p class="context">For an AI voice and automation product. Built at Tekrowe.</p>
+  <p>Businesses wanted voice agents that answer from their own data, which changes all the time.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="16 48 722 190" role="img" aria-labelledby="voice-t voice-d" width="722" height="190" xmlns="http://www.w3.org/2000/svg">
+<title id="voice-t">System diagram: voice AI agents</title>
+<desc id="voice-d">A caller connects by phone or a web widget to LiveKit, which carries real-time audio to a voice agent. The agent asks an LLM for answers and actions. Business data from PostgreSQL and Redis is embedded into Qdrant, which supplies the LLM with context.</desc>
+<defs><marker id="voice-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="voice-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M182.0,88.0 L212.0,88.0" marker-end="url(#voice-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,88.0 L392.0,88.0" marker-end="url(#voice-f)"/>
+<path class="dg-edge dg-flow" d="M542.0,88.0 L572.0,88.0" marker-end="url(#voice-f)"/>
+<path class="dg-edge" d="M287.0,174.0 L287.0,112.0" marker-end="url(#voice-a)"/>
+<path class="dg-edge" d="M542.0,198.0 L572.0,198.0" marker-end="url(#voice-a)"/>
+<path class="dg-edge" d="M647.0,174.0 L647.0,112.0" marker-end="url(#voice-a)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">Caller</text>
+<text class="dg-sub" x="44" y="101">Phone or web</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="84">LiveKit</text>
+<text class="dg-sub" x="224" y="101">Real-time audio</text>
+<rect class="dg-node" x="392.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="84">Voice agent</text>
+<text class="dg-sub" x="404" y="101">Speech in, speech out</text>
+<rect class="dg-node" x="572.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="84">LLM</text>
+<text class="dg-sub" x="584" y="101">Answers, actions</text>
+<rect class="dg-node" x="212.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="194">React widget</text>
+<text class="dg-sub" x="224" y="211">Voice and video embed</text>
+<rect class="dg-node" x="392.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="404" y="194">Business data</text>
+<text class="dg-sub" x="404" y="211">PostgreSQL, Redis</text>
+<rect class="dg-node" x="572.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="584" y="194">Qdrant</text>
+<text class="dg-sub" x="584" y="211">Vector search</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 362 368" role="img" aria-labelledby="voice-v-t voice-v-d" width="362" height="368" xmlns="http://www.w3.org/2000/svg">
+<title id="voice-v-t">System diagram: voice AI agents</title>
+<desc id="voice-v-d">A caller connects by phone or a web widget to LiveKit, which carries real-time audio to a voice agent. The agent asks an LLM for answers and actions. Business data from PostgreSQL and Redis is embedded into Qdrant, which supplies the LLM with context.</desc>
+<defs><marker id="voice-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="voice-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<path class="dg-edge dg-flow" d="M91.0,64.0 L91.0,112.0" marker-end="url(#voice-v-f)"/>
+<path class="dg-edge dg-flow" d="M91.0,160.0 L91.0,208.0" marker-end="url(#voice-v-f)"/>
+<path class="dg-edge dg-flow" d="M91.0,256.0 L91.0,304.0" marker-end="url(#voice-v-f)"/>
+<path class="dg-edge" d="M196.0,136.0 L166.0,136.0" marker-end="url(#voice-v-a)"/>
+<path class="dg-edge" d="M271.0,256.0 L271.0,304.0" marker-end="url(#voice-v-a)"/>
+<path class="dg-edge" d="M196.0,328.0 L166.0,328.0" marker-end="url(#voice-v-a)"/>
+<rect class="dg-node" x="16.0" y="16.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="36.0">Caller</text>
+<text class="dg-sub" x="28.0" y="53.0">Phone or web</text>
+<rect class="dg-node" x="16.0" y="112.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="132.0">LiveKit</text>
+<text class="dg-sub" x="28.0" y="149.0">Real-time audio</text>
+<rect class="dg-node" x="16.0" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="228.0">Voice agent</text>
+<text class="dg-sub" x="28.0" y="245.0">Speech in, speech out</text>
+<rect class="dg-node" x="16.0" y="304.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="28.0" y="324.0">LLM</text>
+<text class="dg-sub" x="28.0" y="341.0">Answers, actions</text>
+<rect class="dg-node" x="196.0" y="112.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="208.0" y="132.0">React widget</text>
+<text class="dg-sub" x="208.0" y="149.0">Voice and video embed</text>
+<rect class="dg-node" x="196.0" y="208.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="208.0" y="228.0">Business data</text>
+<text class="dg-sub" x="208.0" y="245.0">PostgreSQL, Redis</text>
+<rect class="dg-node" x="196.0" y="304.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="208.0" y="324.0">Qdrant</text>
+<text class="dg-sub" x="208.0" y="341.0">Vector search</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>Scalable voice chatbots on LiveKit for real-time conversations.</li>
+<li>A LiveKit widget that adds voice and video to another app with a few lines of code.</li>
+<li>Retrieval pipelines over live database data, using Qdrant for semantic search and context.</li>
+  </ul>
+  <p class="stack">Built with NestJS, React, LiveKit, Qdrant, PostgreSQL, Redis, Docker, AWS.</p>
+</article>
+
+<article class="project" id="petsafety" aria-labelledby="petsafety-h">
+  <h3 id="petsafety-h">Pet safety app with on-device AI and GPS tracking</h3>
+  <p class="context">For a pet safety and social app. Built at Tekrowe.</p>
+  <p>Owners want to know when something is wrong with their pet, even when the app is closed.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="diagram diagram-wide" viewBox="0 2 760 260" role="img" aria-labelledby="petsafety-t petsafety-d" width="760" height="260" xmlns="http://www.w3.org/2000/svg">
+<title id="petsafety-t">System diagram: pet safety app with on-device AI</title>
+<desc id="petsafety-d">On the phone, the microphone feeds a TensorFlow Lite model that detects distress sounds in the background, and the camera feeds an image check. Alerts go to a NestJS API with PostGIS for nearby users and geofences. A GPS collar sends positions through a tracking pipeline to the same API.</desc>
+<defs><marker id="petsafety-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="petsafety-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16" y="18" width="362" height="228" rx="6"/>
+<text class="dg-zone-label" x="30" y="40">On the phone</text>
+<path class="dg-edge dg-flow" d="M182.0,88.0 L212.0,88.0" marker-end="url(#petsafety-f)"/>
+<path class="dg-edge dg-flow" d="M362.0,88.0 L412.0,88.0" marker-end="url(#petsafety-f)"/>
+<path class="dg-edge" d="M182.0,198.0 L212.0,198.0" marker-end="url(#petsafety-a)"/>
+<path class="dg-edge" d="M562.0,88.0 L592.0,88.0" marker-end="url(#petsafety-a)"/>
+<path class="dg-edge" d="M592.0,198.0 L562.0,198.0" marker-end="url(#petsafety-a)"/>
+<path class="dg-edge" d="M487.0,174.0 L487.0,112.0" marker-end="url(#petsafety-a)"/>
+<rect class="dg-node" x="32.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="84">Microphone</text>
+<text class="dg-sub" x="44" y="101">Background listening</text>
+<rect class="dg-node" x="212.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="84">TensorFlow Lite</text>
+<text class="dg-sub" x="224" y="101">Distress sounds</text>
+<rect class="dg-node" x="32.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44" y="194">Camera</text>
+<text class="dg-sub" x="44" y="211">Pet photo</text>
+<rect class="dg-node" x="212.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224" y="194">Image check</text>
+<text class="dg-sub" x="224" y="211">Virtual Leash</text>
+<rect class="dg-node" x="412.0" y="64.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="424" y="84">NestJS API</text>
+<text class="dg-sub" x="424" y="101">Alerts, chat</text>
+<rect class="dg-node" x="592.0" y="64.0" width="152.0" height="48.0" rx="3"/>
+<text class="dg-label" x="604" y="84">PostGIS</text>
+<text class="dg-sub" x="604" y="101">Nearby, geofences</text>
+<rect class="dg-node" x="412.0" y="174.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="424" y="194">Tracking pipeline</text>
+<text class="dg-sub" x="424" y="211">Real-time positions</text>
+<rect class="dg-node" x="592.0" y="174.0" width="152.0" height="48.0" rx="3"/>
+<text class="dg-label" x="604" y="194">GPS collar</text>
+<text class="dg-sub" x="604" y="211">Vendor protocol</text>
+</svg>
+      <svg class="diagram diagram-tall" viewBox="0 0 394 426" role="img" aria-labelledby="petsafety-v-t petsafety-v-d" width="394" height="426" xmlns="http://www.w3.org/2000/svg">
+<title id="petsafety-v-t">System diagram: pet safety app with on-device AI</title>
+<desc id="petsafety-v-d">On the phone, the microphone feeds a TensorFlow Lite model that detects distress sounds in the background, and the camera feeds an image check. Alerts go to a NestJS API with PostGIS for nearby users and geofences. A GPS collar sends positions through a tracking pipeline to the same API.</desc>
+<defs><marker id="petsafety-v-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head"/></marker><marker id="petsafety-v-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="dg-head-flow"/></marker></defs>
+<rect class="dg-zone" x="16.0" y="16.0" width="362.0" height="206.0" rx="6"/>
+<text class="dg-zone-label" x="30.0" y="38.0">On the phone</text>
+<path class="dg-edge dg-flow" d="M107.0,110.0 L107.0,158.0" marker-end="url(#petsafety-v-f)"/>
+<path class="dg-edge dg-flow" d="M107.0,206.0 L107.0,264.7" marker-end="url(#petsafety-v-f)"/>
+<path class="dg-edge" d="M287.0,110.0 L287.0,158.0" marker-end="url(#petsafety-v-a)"/>
+<path class="dg-edge" d="M107.0,312.7 L107.0,360.7" marker-end="url(#petsafety-v-a)"/>
+<path class="dg-edge" d="M287.0,360.7 L287.0,312.7" marker-end="url(#petsafety-v-a)"/>
+<path class="dg-edge" d="M212.0,288.7 L182.0,288.7" marker-end="url(#petsafety-v-a)"/>
+<rect class="dg-node" x="32.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="82.0">Microphone</text>
+<text class="dg-sub" x="44.0" y="99.0">Background listening</text>
+<rect class="dg-node" x="32.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="178.0">TensorFlow Lite</text>
+<text class="dg-sub" x="44.0" y="195.0">Distress sounds</text>
+<rect class="dg-node" x="212.0" y="62.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="82.0">Camera</text>
+<text class="dg-sub" x="224.0" y="99.0">Pet photo</text>
+<rect class="dg-node" x="212.0" y="158.0" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="178.0">Image check</text>
+<text class="dg-sub" x="224.0" y="195.0">Virtual Leash</text>
+<rect class="dg-node" x="32.0" y="264.7" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="44.0" y="284.66666666666663">NestJS API</text>
+<text class="dg-sub" x="44.0" y="301.66666666666663">Alerts, chat</text>
+<rect class="dg-node" x="32.0" y="360.7" width="150.0" height="49.1" rx="3"/>
+<text class="dg-label" x="44.0" y="380.66666666666663">PostGIS</text>
+<text class="dg-sub" x="44.0" y="397.66666666666663">Nearby, geofences</text>
+<rect class="dg-node" x="212.0" y="264.7" width="150.0" height="48.0" rx="3"/>
+<text class="dg-label" x="224.0" y="284.66666666666663">Tracking pipeline</text>
+<text class="dg-sub" x="224.0" y="301.66666666666663">Real-time positions</text>
+<rect class="dg-node" x="212.0" y="360.7" width="150.0" height="49.1" rx="3"/>
+<text class="dg-label" x="224.0" y="380.66666666666663">GPS collar</text>
+<text class="dg-sub" x="224.0" y="397.66666666666663">Vendor protocol</text>
+</svg>
+    </div>
+  </figure>
+  <h4>What I built</h4>
+  <ul class="built">
+<li>Research and development on distress-sound detection with TensorFlow Lite in a native module, so it keeps running in the background.</li>
+<li>Virtual Leash, which verifies a pet from a photo.</li>
+<li>GPS collar integration from vendor choice to device protocol, with real-time tracking and geofences for different behaviours.</li>
+<li>Nearby users, geospatial search and chat with PostGIS, plus an n8n pipeline for publishing content.</li>
+  </ul>
+  <p class="stack">Built with NestJS, React Native, PostgreSQL, PostGIS, TensorFlow Lite, AWS, n8n.</p>
+</article>
+</section>
+
+<section id="open-source" aria-labelledby="oss-h">
+  <h2 id="oss-h">Open source</h2>
+  <ul class="oss">
+<li><a href="https://github.com/Th3Un1qu3M4n/saas-support-backend">saas-support-backend</a><p>A multi-tenant NestJS API. Organisation admins connect their own Vapi account, and the API key is encrypted with AES-256-GCM before it is stored and never sent back.</p></li>
+<li><a href="https://github.com/Th3Un1qu3M4n/voice-chat-websockets">voice-chat-websockets</a><p>A self-hosted voice loop: microphone audio over WebSockets, Whisper for speech-to-text and Piper for spoken replies. FastAPI and React.</p></li>
+<li><a href="https://github.com/mahmed-tekrowe/cadence">cadence</a><p>AI reports on a team's git activity. Self-hosted, and runs on Gemini's free tier. On my Tekrowe GitHub account.</p></li>
+  </ul>
+</section>
+
+<section id="earlier" aria-labelledby="earlier-h">
+  <h2 id="earlier-h">Earlier projects</h2>
+  <ol class="dated" reversed>
+<li><span class="when">2023</span><div><h3>Luxury rental app</h3><p>iOS and Android app with an admin panel for a luxury smart-home rental service: chat with a personal butler, member benefits and live expense tracking.</p><p class="stack">Built with React Native, Node.js, Stripe, AWS.</p></div></li>
+<li><span class="when">2023</span><div><h3>Video NFT minting platform</h3><p>Turned images into video NFTs with sound using FFmpeg, stored them permanently on Arweave and minted them with Solidity contracts.</p><p class="stack">Built with MongoDB, Express, React, Node.js, Solidity, AWS EC2, Nginx, PM2.</p></div></li>
+<li><span class="when">2022</span><div><h3>NFT book marketplace, Authornate</h3><p>Backend and mobile features: real-time chat, encrypted NFT minting, and wallet creation and recovery.</p><p class="stack">Built with NestJS, MongoDB, Redis, React Native, Web3.js, IPFS.</p></div></li>
+  </ol>
+</section>
+
+<section id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <ol class="dated">
+<li><span class="when">2023 to now</span><div><h3>Full Stack AI Engineer, Tekrowe</h3><p>Client platforms for government and private-sector clients in North America, Europe, the Gulf and Asia, often working from the client's office. Quarterly recognition award; I mentor junior engineers and give internal tech talks.</p></div></li>
+<li><span class="when">2022–2023</span><div><h3>Technical Operations Lead, Google Developer Student Club, COMSATS</h3><p>Ran the club's technical side and taught web, app and machine learning tracks.</p></div></li>
+<li><span class="when">2022–2023</span><div><h3>Backend Developer, Authornate</h3><p>NestJS backend and React Native app for an NFT book marketplace.</p></div></li>
+<li><span class="when">2022</span><div><h3>Backend and blockchain intern, Ideofuzion</h3><p>NestJS services, Hyperledger Fabric networks and Solidity contracts.</p></div></li>
+<li><span class="when">2019–2022</span><div><h3>Freelance web developer</h3><p>Sites and apps for international clients, from React and Next.js front ends to Node.js and Laravel back ends and WooCommerce stores, including the servers, DNS and SSL behind them.</p></div></li>
+<li><span class="when">2015–2016</span><div><h3>Security researcher, Bugcrowd</h3><p>Looked for and reported vulnerabilities in bug bounty programs.</p></div></li>
+  </ol>
+  <p class="edu">BS in Computer Science, COMSATS University Islamabad, 2023.</p>
+</section>
+
+<section id="recommendation" aria-labelledby="rec-h">
+  <h2 id="rec-h">What people say</h2>
+  <figure class="quote">
+    <blockquote><p>I have known Ahmed for more than 5 years now, we have done multiple projects together. What I liked most about him is his professionalism, attention to detail and of course his programming skills.</p></blockquote>
+    <figcaption><a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a>, cybersecurity professional (ISO 27001 Lead Auditor, CEH, CHFI, CySA+). Recommendation on LinkedIn, 2023.</figcaption>
+  </figure>
+</section>
+
+<section id="certifications" aria-labelledby="cert-h">
+  <h2 id="cert-h">Certifications</h2>
+  <ul class="certs">
+<li>AWS Certified AI Practitioner</li>
+<li>Red Hat DO188: Containers with Podman</li>
+<li>Cisco: Introduction to Cybersecurity</li>
+<li>Google Cloud: Create and Manage Cloud Resources</li>
+<li>Google: Foundations of Project Management</li>
+  </ul>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <p>The quickest way to reach me is a message on <a href="https://www.linkedin.com/in/th3un1qu3m4n/">LinkedIn</a>. My code is on <a href="https://github.com/Th3Un1qu3M4n">GitHub</a>, and my Tekrowe work account is <a href="https://github.com/mahmed-tekrowe">mahmed-tekrowe</a>.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Muhammad Ahmed. Plain HTML and CSS, published with GitHub Actions.</p>
+</footer>
+</body>
+</html>
