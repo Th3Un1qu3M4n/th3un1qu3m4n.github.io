@@ -187,9 +187,9 @@ def page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Ahmed, engineer and solution architect</title>
-<meta name="description" content="Engineer and solution architect in Islamabad. Security, blockchain, cloud and on-premises infrastructure, web and mobile, and AI. Designs whole systems and learns new stacks fast.">
-<meta property="og:title" content="Muhammad Ahmed, engineer and solution architect">
+<title>Muhammad Ahmed, Full-Spectrum Solutions Architect</title>
+<meta name="description" content="Full-Spectrum Solutions Architect in Islamabad. Security, blockchain, cloud and on-premises infrastructure, web and mobile, and AI. Designs whole systems and learns new stacks fast.">
+<meta property="og:title" content="Muhammad Ahmed, Full-Spectrum Solutions Architect">
 <meta property="og:description" content="I learn new technology fast and design the whole system. Security, blockchain, infrastructure, web, mobile and AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://th3un1qu3m4n.github.io/">
@@ -203,7 +203,7 @@ def page():
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="name" href="#top">Muhammad Ahmed</a>
+  <a class="name" href="#top">Muhammad Ahmed <span class="role">Full-Spectrum Solutions Architect</span></a>
   <nav aria-label="Sections">
     <a href="#range">Range</a>
     <a href="#work">Work</a>
@@ -216,7 +216,7 @@ def page():
 <main id="main">
 <section class="intro" id="top">
   <h1>I learn new technology fast and design the whole system.</h1>
-  <p class="lede">I'm an engineer in Islamabad who has worked across more fields than most: games in Unity as a kid, bug bounties on Bugcrowd, blockchain apps, WordPress stores, web and mobile products, cloud and air-gapped infrastructure, and AI. At Tekrowe I work like a solution architect: I sit with the client, design the system and build it end to end.</p>
+  <p class="lede">I'm a Full-Spectrum Solutions Architect in Islamabad, and I've worked across more fields than most: games in Unity as a kid, bug bounties on Bugcrowd, blockchain apps, WordPress stores, web and mobile products, cloud and air-gapped infrastructure, and AI. At Tekrowe I sit with the client, design the system and build it end to end.</p>
   <p>AI tools let me get productive in an unfamiliar stack in days rather than months. I still read, test and own everything I ship. I'm open to remote roles.</p>
   <p class="links"><a href="{LI}">LinkedIn</a> <a href="{GH}">GitHub</a> <a href="{GH_WORK}">GitHub at Tekrowe</a></p>
 </section>
@@ -328,6 +328,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header, main, .site-footer { width: min(var(--wide), 100% - 2.5rem); margin-inline: auto; }
 .site-header { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: baseline; padding: 1.75rem 0 0; }
 .site-header .name { font-weight: 600; text-decoration: none; }
+.site-header .role { font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; color: var(--muted); }
 .site-header nav a { text-decoration: none; }
 .site-header nav a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--signal); }
@@ -417,6 +418,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   .lede { font-size: 1.0625rem; }
   .dated li, .range div { grid-template-columns: 1fr; }
   .range dt { margin-bottom: 0.2rem; }
+  .site-header .role { display: block; margin: 0.15rem 0 0; }
   .dated .when { padding: 0 0 0.2rem; }
   main > section + section { margin-top: 4.5rem; }
   .project { margin-top: 3.5rem; }
