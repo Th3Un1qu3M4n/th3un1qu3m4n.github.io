@@ -311,6 +311,92 @@ def petsafety():
     return d
 
 
+def saas():
+    d = D(
+        "System diagram: multi-tenant SaaS backend",
+        "A web app calls a NestJS API through a Clerk authentication guard that looks up the user's organisation and role. "
+        "Customer API keys are encrypted with AES-256-GCM before they are stored in MongoDB. Logs leave out headers and bodies.",
+    )
+    d.zone(C[2] - 16, R[1] - 46, 2 * W + 30 + 32, H + 62, "Secrets encrypted at rest")
+    d.node("web", C[0], R[0], "Web app", "Admins and members")
+    d.node("guard", C[1], R[0], "Clerk auth guard", "Every route by default")
+    d.node("api", C[2], R[0], "NestJS API", "Users, voice accounts")
+    d.node("logs", C[3], R[0], "Pino logs", "No headers or bodies")
+    d.node("clerk", C[1], R[1], "Clerk", "Org and role lookup")
+    d.node("enc", C[2], R[1], "AES-256-GCM", "Encrypt before save")
+    d.node("db", C[3], R[1], "MongoDB", "Encrypted API keys")
+    d.edge(("web", "r"), ("guard", "l"), flow=True)
+    d.edge(("guard", "r"), ("api", "l"), flow=True)
+    d.edge(("api", "r"), ("logs", "l"))
+    d.edge(("guard", "b"), ("clerk", "t"))
+    d.edge(("api", "b"), ("enc", "t"), flow=True)
+    d.edge(("enc", "r"), ("db", "l"), flow=True)
+    return d
+
+
+def voicews():
+    d = D(
+        "System diagram: self-hosted voice loop",
+        "The browser captures microphone audio with an AudioWorklet and streams it over a WebSocket to a FastAPI server, "
+        "which transcribes it with Whisper. Replies are spoken with Piper and streamed back to the React app.",
+    )
+    d.zone(C[2] - 16, 18, 2 * W + 30 + 32, R[1] + H + 16 - 18, "Self-hosted, no paid speech APIs")
+    d.node("mic", C[0], R[0], "Microphone", "In the browser")
+    d.node("wk", C[1], R[0], "AudioWorklet", "16 kHz audio")
+    d.node("api", C[2], R[0], "FastAPI", "WebSocket server")
+    d.node("wh", C[3], R[0], "Whisper", "Speech to text")
+    d.node("ui", C[1], R[1], "React app", "Transcript, playback")
+    d.node("piper", C[2], R[1], "Piper", "Text to speech")
+    d.edge(("mic", "r"), ("wk", "l"), flow=True)
+    d.edge(("wk", "r"), ("api", "l"), flow=True)
+    d.edge(("api", "r"), ("wh", "l"), flow=True)
+    d.edge(("api", "b"), ("piper", "t"))
+    d.edge(("piper", "l"), ("ui", "r"))
+    return d
+
+
+def nftvideo():
+    d = D(
+        "System diagram: video NFT minting platform",
+        "Artwork images are combined with audio into videos by FFmpeg, stored permanently on Arweave and minted "
+        "through a Solidity contract. Collectors use a React app backed by a Node.js API on EC2 behind Nginx, with MongoDB.",
+    )
+    d.node("img", C[0], R[0], "Artwork", "Source images")
+    d.node("ff", C[1], R[0], "FFmpeg", "Adds audio, makes video")
+    d.node("ar", C[2], R[0], "Arweave", "Permanent storage")
+    d.node("sc", C[3], R[0], "Solidity contract", "Mints on Ethereum")
+    d.node("web", C[1], R[1], "React app", "Collectors")
+    d.node("api", C[2], R[1], "Node.js API", "EC2, Nginx, PM2")
+    d.node("db", C[3], R[1], "MongoDB", "Mint records")
+    d.edge(("img", "r"), ("ff", "l"), flow=True)
+    d.edge(("ff", "r"), ("ar", "l"), flow=True)
+    d.edge(("ar", "r"), ("sc", "l"), flow=True)
+    d.edge(("web", "r"), ("api", "l"))
+    d.edge(("api", "r"), ("db", "l"))
+    d.edge(("api", "t"), ("ar", "b"))
+    return d
+
+
+def nftbooks():
+    d = D(
+        "System diagram: NFT book marketplace",
+        "A React Native app talks to a NestJS API with real-time chat. Book files are encrypted and stored on a private "
+        "IPFS node, then minted as NFTs on Ethereum. Wallets can be created and recovered from a secret phrase.",
+    )
+    d.node("app", C[0], R[0], "React Native app", "Readers, authors")
+    d.node("api", C[1], R[0], "NestJS API", "REST, WebSocket chat")
+    d.node("ipfs", C[2], R[0], "Private IPFS node", "Encrypted books")
+    d.node("eth", C[3], R[0], "Ethereum", "NFT minting")
+    d.node("wallet", C[0], R[1], "Wallet", "Create, recover")
+    d.node("db", C[1], R[1], "MongoDB, Redis", "Data, sessions")
+    d.edge(("app", "r"), ("api", "l"), flow=True)
+    d.edge(("api", "r"), ("ipfs", "l"), flow=True)
+    d.edge(("ipfs", "r"), ("eth", "l"), flow=True)
+    d.edge(("app", "b"), ("wallet", "t"))
+    d.edge(("api", "b"), ("db", "t"))
+    return d
+
+
 ALL = {
     "investigation": investigation,
     "estimation": estimation,
@@ -318,4 +404,8 @@ ALL = {
     "ridehailing": ridehailing,
     "voice": voice,
     "petsafety": petsafety,
+    "saas": saas,
+    "voicews": voicews,
+    "nftvideo": nftvideo,
+    "nftbooks": nftbooks,
 }

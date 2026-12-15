@@ -134,6 +134,61 @@ PROJECTS = [
          built=[], stack=["Unity", "C#"]),
 ]
 
+# Two more earlier projects, placed by key order below.
+PROJECTS.insert([p["key"] for p in PROJECTS].index("nftvideo"), dict(
+    key="hourself", group="earlier", title="Hourself activity tracker",
+    full="Hourself: cross-platform activity tracking app",
+    domains=["mobile"],
+    setting="A cross-platform app for planning and tracking daily activities, with email and social sign-in.",
+    built=[], stack=["React Native", "Firebase", "OAuth"]))
+PROJECTS.insert([p["key"] for p in PROJECTS].index("sites"), dict(
+    key="soldeploy", group="earlier", title="Solidity contract deployer", year="2022",
+    full="Solidity smart contract compiler and deployer",
+    domains=["blockchain"],
+    setting="A Python tool that compiles any Solidity contract and deploys it to Ganache or another Ethereum chain, plus a client for an escrow contract I wrote.",
+    built=[], stack=["Python", "Web3.py", "Solidity", "Ganache"],
+    link=f"{GH}/smart-contract-deployer-python"))
+
+TEASERS = {
+    "investigation": "Air-gapped, NIST SP 800-53 controls",
+    "estimation": "Local LLM, documents stay on site",
+    "automotive": "10–12 services, payments, e-signing",
+    "ridehailing": "Live tracking, Stripe, PostGIS",
+    "voice": "LiveKit voice, retrieval with Qdrant",
+    "petsafety": "TensorFlow Lite, GPS collars",
+    "saas": "Customer secrets encrypted at rest",
+    "voicews": "Whisper and Piper over WebSockets",
+    "cadence": "AI reports on a team's git activity",
+    "rental": "iOS, Android and admin panel",
+    "hourself": "Activity tracking for iOS and Android",
+    "nftvideo": "FFmpeg, Arweave, Solidity",
+    "nftbooks": "Encrypted books on IPFS, minted as NFTs",
+    "soldeploy": "Python tool for Ethereum contracts",
+    "sites": "From WordPress stores to React apps",
+    "homelab": "Proxmox and Home Assistant",
+    "bugcrowd": "Finding and reporting vulnerabilities",
+    "unity": "Where it all started",
+}
+
+IMAGES = {
+    "rental": [("img/rental.jpg", "Screens from the luxury rental app: member benefits, service requests and sign-in")],
+    "hourself": [("img/hourself.jpg", "Screens from Hourself: sign-in, daily dashboard, activities and calendar")],
+    "soldeploy": [("img/soldeploy.jpg", "The deployer compiling and deploying an escrow contract, with blocks in Ganache")],
+    "sites": [("img/courier.jpg", "Landing page built for a courier company in Dubai, with a map for pickup and delivery")],
+    "homelab": [("img/homelab.jpg", "Proxmox dashboard of the home lab server running Home Assistant")],
+}
+
+
+def kinds(p):
+    k = []
+    if p["key"] in ALL:
+        k.append("Diagram")
+    if p["key"] in IMAGES:
+        k.append("Screenshots")
+    if p.get("link"):
+        k.append("Code")
+    return k or ["Details"]
+
 GROUPS = [("tekrowe", "Built at Tekrowe"), ("oss", "Open source"), ("earlier", "Earlier and personal")]
 
 PATH = [
@@ -144,8 +199,13 @@ PATH = [
     ("Now", "Designing client systems at Tekrowe; quarterly recognition award; mentor and tech talks"),
 ]
 
-CERTS = ["AWS Certified AI Practitioner", "Red Hat DO188 Containers", "Cisco Introduction to Cybersecurity",
-         "Google Cloud Resources", "Google Project Management"]
+CERTS = [
+    ("AWS Certified AI Practitioner", "Amazon Web Services", "2025", "https://www.credly.com/badges/d6c02c1e-f8cf-40a7-99b2-1142b3179965/public_url"),
+    ("OpenShift Developer I: Containers with Podman", "Red Hat", "2025", "https://www.credly.com/badges/2a891071-fc25-4707-8ff5-5bad0b9f1eae"),
+    ("Introduction to Cybersecurity", "Cisco", "2025", "https://www.credly.com/badges/e6acc33c-e3e0-49a7-9f0a-c27aac26e986"),
+    ("Foundations of Project Management", "Google", "2022", "https://coursera.org/share/409dbb3793503c3bd733af94b0e0189d"),
+    ("Create and Manage Cloud Resources", "Google Cloud", "2021", "https://www.qwiklabs.com/public_profiles/e5f17ab7-5fc7-4ff5-883d-8c3c1c68aa62/badges/1606633"),
+]
 
 
 def esc(s):
@@ -173,10 +233,14 @@ def project_buttons():
             if p["group"] != g:
                 continue
             tags = " ".join(p["domains"])
-            year = f'<span class="yr">{esc(p["year"])}</span>' if p.get("year") else ""
+            pills = "".join(f'<span class="kind">{esc(x)}</span>' for x in kinds(p))
             items.append(f'<li><button class="proj" type="button" data-p="{p["key"]}" data-d="{tags}" '
                          f'aria-haspopup="dialog" aria-controls="dlg-{p["key"]}">'
-                         f'<span class="pt">{esc(p["title"])}</span>{year}</button></li>')
+                         f'<span class="ptxt"><span class="pt">{esc(p["title"])}</span>'
+                         f'<span class="ps">{esc(TEASERS[p["key"]])}{(", " + esc(p["year"])) if p.get("year") else ""}</span></span>'
+                         f'<span class="open"><span class="kinds">{pills}</span>'
+                         f'<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+                         f'</button></li>')
         out.append(f'<div class="pgroup"><h3>{esc(gname)}</h3><ul>{"".join(items)}</ul></div>')
     return "\n".join(out)
 
@@ -193,6 +257,9 @@ def dialogs():
         gname = dict(GROUPS)[p["group"]]
         note = " Client not named under NDA." if p["group"] == "tekrowe" else ""
         year = (", " + p["year"]) if p.get("year") else ""
+        shots = ""
+        if p["key"] in IMAGES:
+            shots = "".join(f'<figure class="shot"><div class="shot-frame"><img src="{src}" alt="{esc(alt)}" loading="lazy" decoding="async"></div><figcaption>{esc(alt)}</figcaption></figure>' for src, alt in IMAGES[p["key"]])
         built = ""
         if p["built"]:
             built = "<h3>What I built</h3><ul class=\"built\">" + "".join(f"<li>{esc(b)}</li>" for b in p["built"]) + "</ul>"
@@ -209,6 +276,7 @@ def dialogs():
     <ul class="tags" aria-label="Domains">{tags}</ul>
     <p class="setting">{esc(p['setting'])}</p>
     {fig}
+    {shots}
     {built}
     <h3>Stack</h3>
     <ul class="stack">{stack}</ul>
@@ -220,7 +288,7 @@ def dialogs():
 
 def page():
     path = "\n".join(f'<li><span class="py">{esc(y)}</span><span class="pd">{esc(t)}</span></li>' for y, t in PATH)
-    certs = "\n".join(f"<li>{esc(c)}</li>" for c in CERTS)
+    certs = "\n".join(f'<li><span class="cn">{esc(n)}</span><span class="ci">{esc(i)}, {esc(y)}</span><a href="{u}">Verify credential<span class="sr"> for {esc(n)}</span></a></li>' for n, i, y, u in CERTS)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -229,7 +297,7 @@ def page():
 <title>Muhammad Ahmed, Cross-Domain Systems Architect</title>
 <meta name="description" content="Muhammad Ahmed, Cross-Domain Systems Architect in Islamabad. An interactive map of systems built across security, AI, cloud and on-prem infrastructure, web, mobile, blockchain, no-code and games.">
 <meta property="og:title" content="Muhammad Ahmed, Cross-Domain Systems Architect">
-<meta property="og:description" content="Eight domains, sixteen projects, one map. Pick a domain to see what I've built with it.">
+<meta property="og:description" content="Eight domains, eighteen projects, one map. Pick a domain to see what I've built with it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://th3un1qu3m4n.github.io/">
 <meta name="theme-color" content="#0F1626">
@@ -249,7 +317,7 @@ def page():
 <main>
 <section class="hero">
   <h1>I design and build whole systems, whatever the domain.</h1>
-  <p class="lede">Pick a domain to see what I've built with it. Open any project for its system diagram.</p>
+  <p class="lede">Pick a domain on the left to see what I've built with it. Click any project to open its diagram, screenshots or code.</p>
 </section>
 
 <section class="map" id="map" aria-label="Map of domains and projects">
@@ -262,7 +330,7 @@ def page():
     <button class="reset" type="button" hidden>Show all projects</button>
   </div>
   <div class="col cproj">
-    <h2>Projects</h2>
+    <div class="phead"><h2>Projects</h2><p class="hint">Click a project to open it</p></div>
 {project_buttons()}
   </div>
 </section>
@@ -286,7 +354,7 @@ def page():
 
 <section class="band" aria-labelledby="cert-h">
   <h2 id="cert-h">Certifications</h2>
-  <ul class="badges">
+  <ul class="certs">
 {certs}
   </ul>
 </section>
@@ -344,24 +412,36 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .lede { color: var(--muted); font-size: 1.125rem; margin: 0; max-width: 34rem; }
 
 /* Map */
-.map { position: relative; display: grid; grid-template-columns: 15rem 1fr 22rem; gap: 0; padding: 1.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.map { position: relative; display: grid; grid-template-columns: 15rem 1fr 25rem; gap: 0; padding: 1.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .map .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .col { position: relative; z-index: 1; }
 .cdom { grid-column: 1; display: flex; flex-direction: column; }
 .cdom .doms { flex: 1; display: flex; flex-direction: column; justify-content: space-around; max-height: 46rem; }
 .doms li + li { margin-top: 0.4rem; }
 .cproj { grid-column: 3; }
-.col > h2, .pgroup h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
+.col h2, .pgroup h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
 .pgroup + .pgroup { margin-top: 1.1rem; }
 .map ul { list-style: none; margin: 0; padding: 0; }
 .pgroup li + li { margin-top: 0.4rem; }
 
 .dom, .proj { width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left; cursor: pointer; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; transition: opacity 0.2s, border-color 0.2s, background 0.2s; }
 .dom { padding: 0.6rem 0.8rem; font-weight: 600; }
-.proj { padding: 0.5rem 0.75rem; font-size: 0.9375rem; justify-content: space-between; }
+.proj { padding: 0.55rem 0.6rem 0.55rem 0.8rem; justify-content: space-between; gap: 0.75rem; }
+.ptxt { display: flex; flex-direction: column; min-width: 0; }
+.pt { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.ps { color: var(--muted); font-size: 0.8125rem; line-height: 1.35; }
+.open { display: flex; align-items: center; gap: 0.35rem; flex: none; color: var(--muted); }
+.kinds { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
+.kind { font-size: 0.6875rem; line-height: 1; padding: 0.22rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.chev { width: 1rem; height: 1rem; transition: transform 0.15s; }
+.proj:hover .chev, .proj:focus-visible .chev { transform: translateX(2px); color: var(--signal); }
+.proj:hover .kind, .proj.on .kind { border-color: rgba(242, 184, 75, 0.5); color: var(--signal); }
+.phead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.hint { margin: 0 0 0.6rem; font-size: 0.8125rem; color: var(--signal); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dom .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); flex: none; transition: background 0.2s, box-shadow 0.2s; }
 .dom .dn { flex: 1; }
-.dom .cnt, .proj .yr { color: var(--muted); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dom .cnt { color: var(--muted); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .dom:hover, .proj:hover { border-color: #46557A; }
 .dom.on { border-color: var(--signal); }
 .dom.on .dot { background: var(--signal); box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.18); }
@@ -393,8 +473,11 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .py { display: block; font-family: var(--display); font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.25rem; }
 .pd { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; display: block; }
 
-.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.badges li { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9375rem; background: var(--panel); }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; }
+.certs li { display: flex; flex-direction: column; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.cn { font-weight: 600; line-height: 1.35; }
+.ci { color: var(--muted); font-size: 0.875rem; margin: 0.2rem 0 0.75rem; }
+.certs a { margin-top: auto; color: var(--signal); font-size: 0.875rem; font-weight: 600; text-underline-offset: 0.2em; }
 
 .contact { margin-top: 5rem; padding: clamp(1.75rem, 5vw, 3rem); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .contact p { color: var(--muted); margin: 0 0 1.5rem; }
@@ -422,6 +505,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .stack li { font-size: 0.875rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.55rem; }
 .setting { margin: 1rem 0 0; max-width: 40rem; }
 .dfig { margin-top: 1.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem; }
+.shot { margin: 1.25rem 0 0; }
+.shot-frame { max-height: 30rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { color: var(--muted); font-size: 0.8125rem; margin-top: 0.45rem; }
 .built { margin: 0; padding-left: 1.1rem; }
 .built li { margin-bottom: 0.35rem; }
 .built li::marker { color: var(--signal); }
@@ -526,14 +613,14 @@ JS = r"""
 
   doms.forEach(b => {
     const d = b.dataset.d;
-    b.addEventListener('mouseenter', () => { if (!pinned) apply({ d }); });
-    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) apply({ d }); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') apply(pinned); });
     b.addEventListener('click', () => { pinned = pinned && pinned.d === d ? null : { d }; apply(pinned); });
   });
   projs.forEach(b => {
     const p = b.dataset.p, ds = b.dataset.d.split(' ');
-    b.addEventListener('mouseenter', () => { if (!pinned) apply({ p, ds }); });
-    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) apply({ p, ds }); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') apply(pinned); });
     b.addEventListener('click', () => {
       const dlg = document.getElementById('dlg-' + p);
       if (dlg && dlg.showModal) { dlg.dataset.opener = p; dlg.showModal(); }
