@@ -109,8 +109,8 @@ EXPERIENCE = [
 OTHER_PROJECTS = [
     ("Luxury rental app (2023)", "iOS and Android app with admin panel for a luxury smart-home rental service: butler chat, member benefits, live expense tracking. React Native, Node.js, Stripe, AWS."),
     ("Video NFT minting platform (2023)", "Images to video NFTs with audio (FFmpeg), stored on Arweave, minted with Solidity; MERN on AWS EC2."),
-    ("saas-support-backend (open source)", "Multi-tenant NestJS API with Clerk organisation roles; customer API keys encrypted with **AES-256-GCM** and never returned; redacted structured logging."),
-    ("voice-chat-websockets (open source)", "Self-hosted voice loop: browser audio over WebSockets, Whisper speech-to-text and Piper text-to-speech on FastAPI."),
+    ("saas-support-backend (open source)|https://github.com/Th3Un1qu3M4n/saas-support-backend", "Multi-tenant NestJS API with Clerk organisation roles; customer API keys encrypted with **AES-256-GCM** and never returned; redacted structured logging."),
+    ("voice-chat-websockets (open source)|https://github.com/Th3Un1qu3M4n/voice-chat-websockets", "Self-hosted voice loop: browser audio over WebSockets, Whisper speech-to-text and Piper text-to-speech on FastAPI."),
     ("Home lab", "Proxmox server running Home Assistant, camera monitoring and Ubuntu services, with ESP8266 home automation."),
     ("Independent bug bounty hunting on Bugcrowd (2015–2016)", "Hunted for vulnerabilities in public programs; where my security mindset began."),
 ]
@@ -118,11 +118,11 @@ OTHER_PROJECTS = [
 EDUCATION = [("Bachelor of Science in Computer Science", "COMSATS University Islamabad", "2023")]
 
 CERTS = [
-    ("AWS Certified AI Practitioner", "Amazon Web Services", "Aug 2025"),
-    ("Introduction to Cybersecurity", "Cisco", "Feb 2025"),
-    ("OpenShift Developer I: Introduction to Containers with Podman (DO188)", "Red Hat", "Jan 2025"),
-    ("Foundations of Project Management", "Google", "Nov 2022"),
-    ("Create and Manage Cloud Resources", "Google Cloud", "Dec 2021"),
+    ("AWS Certified AI Practitioner", "Amazon Web Services", "Aug 2025", "https://www.credly.com/badges/d6c02c1e-f8cf-40a7-99b2-1142b3179965/public_url"),
+    ("Introduction to Cybersecurity", "Cisco", "Feb 2025", "https://www.credly.com/badges/e6acc33c-e3e0-49a7-9f0a-c27aac26e986"),
+    ("OpenShift Developer I: Introduction to Containers with Podman (DO188)", "Red Hat", "Jan 2025", "https://www.credly.com/badges/2a891071-fc25-4707-8ff5-5bad0b9f1eae"),
+    ("Foundations of Project Management", "Google", "Nov 2022", "https://coursera.org/share/409dbb3793503c3bd733af94b0e0189d"),
+    ("Create and Manage Cloud Resources", "Google Cloud", "Dec 2021", "https://www.qwiklabs.com/public_profiles/e5f17ab7-5fc7-4ff5-883d-8c3c1c68aa62/badges/1606633"),
 ]
 
 
@@ -148,7 +148,7 @@ def html():
         bl = "".join(f"<li>{fmt(b)}</li>" for b in e["bullets"])
         proj = ""
         if e.get("projects"):
-            proj = ('<p class="sublabel">Key projects (client names withheld under NDA)</p><ul>'
+            proj = ('<p class="sublabel">Key projects (client names withheld under NDA; system diagrams at <a href="https://th3un1qu3m4n.github.io/">th3un1qu3m4n.github.io</a>)</p><ul>'
                     + "".join(f"<li><strong>{esc(t)}:</strong> {fmt(d)}</li>" for t, d in e["projects"]) + "</ul>")
         exp.append(f"""<div class="job">
 <h3>{esc(e['role'])}, {esc(e['org'])}</h3>
@@ -158,9 +158,12 @@ def html():
 </div>""")
     exp = "\n".join(exp)
 
-    other = "\n".join(f"<li><strong>{esc(t)}:</strong> {fmt(d)}</li>" for t, d in OTHER_PROJECTS)
+    other = "\n".join(
+        (f'<li><strong><a href="{t.split("|")[1]}">{esc(t.split("|")[0])}</a>:</strong> {fmt(d)}</li>' if "|" in t
+         else f"<li><strong>{esc(t)}:</strong> {fmt(d)}</li>")
+        for t, d in OTHER_PROJECTS)
     edu = "\n".join(f"<p><strong>{esc(d)}</strong>, {esc(s)}, {esc(y)}</p>" for d, s, y in EDUCATION)
-    certs = "\n".join(f"<li>{esc(n)}, {esc(i)}, {esc(d)}</li>" for n, i, d in CERTS)
+    certs = "\n".join(f'<li><a href="{u}">{esc(n)}</a>, {esc(i)}, {esc(d)}</li>' for n, i, d, u in CERTS)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -212,7 +215,7 @@ li {{ break-inside: avoid; }}
   html {{ background: #fff; }}
   .toolbar {{ display: none; }}
   .page {{ width: auto; margin: 0; padding: 0; box-shadow: none; }}
-  a {{ color: var(--ink); }}
+  a {{ color: var(--accent); }}
   .field {{ border: 0; padding: 0; min-width: 0; }}
   .field:empty::before {{ content: ""; }}
 }}
@@ -271,7 +274,7 @@ li {{ break-inside: avoid; }}
 <section>
 <h2>Recommendations</h2>
 <ul>
-<li>Osama Mahmood, Senior Security Engineer, Catawiki (OSCP+); Arslan Abid, ISO 27001 Lead Auditor (CEH, CHFI, CySA+).</li>
+<li><a href="https://www.linkedin.com/in/osama-mahmood/">Osama Mahmood</a>, Senior Security Engineer, Catawiki (OSCP+); <a href="https://www.linkedin.com/in/arslanabid94/">Arslan Abid</a>, ISO 27001 Lead Auditor (CEH, CHFI, CySA+).</li>
 </ul>
 </section>
 </main>
@@ -285,6 +288,30 @@ li {{ break-inside: avoid; }}
   document.querySelector('.toolbar a[download]').hidden = true;
   const pr = document.querySelector('.toolbar button');
   pr.textContent = 'Save as PDF';
+  const fields = [...pf.querySelectorAll('.field')];
+  const kinds = ['mailto:', 'tel:'];
+  let saved = null;
+  function linkify() {{
+    if (saved) return;
+    saved = pf.innerHTML;
+    fields.forEach((f, i) => {{
+      const v = f.textContent.trim();
+      if (!v) return;
+      const a = document.createElement('a');
+      a.href = kinds[i] + (i === 1 ? v.replace(/[^+0-9]/g, '') : v);
+      a.textContent = v;
+      f.replaceWith(a);
+    }});
+  }}
+  function restore() {{
+    if (!saved) return;
+    const vals = fields.map(f => f.textContent);
+    pf.innerHTML = saved; saved = null;
+    pf.querySelectorAll('.field').forEach((f, i) => {{ f.textContent = vals[i]; fields[i] = f; }});
+  }}
+  window.addEventListener('beforeprint', linkify);
+  window.addEventListener('afterprint', restore);
+  pr.onclick = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {{ linkify(); window.print(); setTimeout(restore, 500); }});
   pr.classList.remove('ghost');
   pf.querySelector('.field').focus();
 }})();
