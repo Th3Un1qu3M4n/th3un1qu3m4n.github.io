@@ -170,11 +170,15 @@ def html():
 <title>{NAME} Resume, {esc(TITLE)}</title>
 <meta name="description" content="Resume of {NAME}, {esc(TITLE)}.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Carlito-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Carlito-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face {{ font-family: "ResumeSans"; src: url("fonts/Carlito-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }}
+@font-face {{ font-family: "ResumeSans"; src: url("fonts/Carlito-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }}
 :root {{ --ink: #111; --muted: #444; --rule: #999; --accent: #1F3F7A; }}
 * {{ box-sizing: border-box; }}
 html {{ background: #E9EAEE; }}
-body {{ margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, Helvetica, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.32; }}
+body {{ margin: 0; font-family: "ResumeSans", Calibri, Carlito, Arial, Helvetica, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.32; }}
 .toolbar {{ position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.7rem 1.25rem; background: #0F1626; color: #E6E9F0; font-size: 0.95rem; }}
 .toolbar a {{ color: #E6E9F0; }}
 .toolbar .actions {{ display: flex; gap: 0.6rem; flex-wrap: wrap; }}
@@ -218,7 +222,7 @@ li {{ break-inside: avoid; }}
 <div class="toolbar" role="navigation" aria-label="Resume actions">
   <a href="./">Back to the portfolio</a>
   <span class="edit-note" hidden>Private mode: type your email and phone in the contact line, then choose Save as PDF in the print dialog. Nothing is saved or sent.</span>
-  <span class="actions"><a class="btn" href="resume.pdf" download="Muhammad-Ahmed-Resume.pdf">Download PDF</a><button class="btn ghost" type="button" onclick="window.print()">Print</button></span>
+  <span class="actions"><a class="btn" href="resume.pdf" download="Muhammad-Ahmed-Resume.pdf">Download PDF</a><button class="btn ghost" type="button" onclick="(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => window.print())">Print</button></span>
 </div>
 <main class="page">
 <header>
