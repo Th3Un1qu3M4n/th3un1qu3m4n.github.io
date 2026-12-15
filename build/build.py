@@ -123,11 +123,11 @@ PROJECTS = [
          domains=["infra"],
          setting="A Proxmox server running Home Assistant, camera monitoring and Ubuntu services, with ESP8266 home automation.",
          built=[], stack=["Proxmox", "Home Assistant", "ESP8266", "Ubuntu"]),
-    dict(key="bugcrowd", group="earlier", title="Bug hunting for fun", year="2015–16",
-         full="Bug hunting on Bugcrowd, self-taught",
+    dict(key="bugcrowd", group="earlier", title="Independent bug bounty hunting", year="2015–16",
+         full="Independent bug bounty hunting on Bugcrowd",
          domains=["security"],
-         setting="In my own time, for fun and to learn, I hunted for bugs in Bugcrowd's public programs. It's where I started thinking about how systems break before designing how they work.",
-         built=[], stack=["Web security", "Self-taught"]),
+         setting="I learned to break systems before I learned to build them. Independent bug bounty hunting in Bugcrowd's public programs taught me to think like an attacker, and I've designed with that in mind ever since.",
+         built=[], stack=["Web security", "Bug bounties"]),
     dict(key="unity", group="earlier", title="Unity games",
          full="Games in Unity",
          domains=["games"],
@@ -167,7 +167,7 @@ TEASERS = {
     "soldeploy": "Python tool for Ethereum contracts",
     "sites": "From WordPress stores to React apps",
     "homelab": "Proxmox and Home Assistant",
-    "bugcrowd": "Self-taught, on Bugcrowd",
+    "bugcrowd": "Bugcrowd public programs",
     "unity": "Where it all started",
 }
 
@@ -193,7 +193,7 @@ def kinds(p):
 GROUPS = [("tekrowe", "Built at Tekrowe"), ("oss", "Open source"), ("earlier", "Earlier and personal")]
 
 PATH = [
-    ("2015", "Started hunting bugs on Bugcrowd, for fun and to learn"),
+    ("2015", "Independent bug bounty hunting on Bugcrowd"),
     ("2019", "Freelance web developer"),
     ("2022", "Intern at Ideofuzion, then backend developer at Authornate; lead at Google Developer Student Club"),
     ("2023", "BS Computer Science, COMSATS; joined Tekrowe as Full Stack AI Engineer"),
