@@ -8,7 +8,7 @@ import os
 
 NAME = "Muhammad Ahmed"
 TITLE = "Cross-Domain Systems Architect | Full Stack AI Engineer"
-LOCATION = "Islamabad, Pakistan (UTC+5). Open to remote roles."
+LOCATION = "Islamabad, Pakistan (UTC+5), open to remote"
 # Email and phone are never published. Open resume.html?edit to type them
 # into the contact line, then print to PDF for a specific client.
 LINKS = [
@@ -18,12 +18,11 @@ LINKS = [
 ]
 
 SUMMARY = (
-    "Full-stack engineer and systems architect with 3+ years in professional roles at Tekrowe and "
-    "6+ years building software for clients. I design and build complete systems across security, AI, "
-    "cloud and on-premises infrastructure, web, mobile and blockchain, and deliver them to government and "
-    "private-sector clients in North America, Europe, the Gulf and Asia. I learn new domains quickly, use "
-    "AI tools to shorten ramp-up, and own what I ship in production. Core stack: NestJS, React, Next.js, "
-    "React Native, PostgreSQL, MongoDB, Python, AWS and Azure."
+    "**Full-stack engineer and systems architect** with **3+ years** at Tekrowe and **6+ years** building "
+    "software for clients. I design and build complete systems across **security, AI, cloud and on-premises "
+    "infrastructure, web, mobile and blockchain** for government and private-sector clients in North America, "
+    "Europe, the Gulf and Asia. I learn new domains quickly, use AI tools to shorten ramp-up, and own what I "
+    "ship in production. Core stack: NestJS, React, Next.js, React Native, PostgreSQL, MongoDB, Python, AWS, Azure."
 )
 
 SKILLS = [
@@ -46,25 +45,25 @@ EXPERIENCE = [
         place="Islamabad, Pakistan (on-site, often at client offices)",
         dates="Jul 2023 – Present",
         bullets=[
-            "Design and deliver client systems end to end for government and private-sector organisations in North America, Europe, the Gulf and Asia, from requirements with stakeholders to deployment and support.",
-            "Designed microservice architectures with clear service boundaries using NestJS, GraphQL, REST, gRPC and RabbitMQ with standardised message contracts.",
-            "Built AI features including on-premises LLM document intelligence, voice AI agents and on-device inference on mobile through native modules.",
-            "Delivered on AWS, Azure (AKS, App Services) and on-premises Linux with Docker, Kubernetes, GitHub Actions, Nginx, TLS and load balancers, including automated deployment, scaling and monitoring.",
-            "Integrated payments, document signing, SMS and mapping platforms. Mentor junior engineers, give internal tech talks; quarterly recognition award.",
+            "Design and deliver client systems **end to end** for government and private-sector organisations in North America, Europe, the Gulf and Asia, from stakeholder requirements to deployment and support.",
+            "Designed **microservice architectures** with clear service boundaries using NestJS, GraphQL, REST, gRPC and RabbitMQ.",
+            "Built **AI features**: on-premises **LLM document intelligence**, **voice AI agents** and **on-device inference** on mobile.",
+            "Delivered on **AWS, Azure and on-premises Linux** with Docker, Kubernetes, GitHub Actions, Nginx and TLS, with automated deployment, scaling and monitoring.",
+            "Integrated payments, document signing, SMS and mapping platforms. **Mentor** junior engineers and give tech talks; **quarterly recognition award**.",
         ],
         projects=[
             ("Aviation incident investigation platform (government client)",
-             "Case management for sensitive investigation data in an air-gapped network: resumable large-file evidence uploads (TUS) processed by a multi-process Node.js worker pool, OnlyOffice reports with multi-stage approvals, audit logging and access control aligned with NIST SP 800-53, and a repeatable Docker-based offline install. NestJS, React, PostgreSQL, Docker."),
+             "Case management for sensitive investigation data in an **air-gapped network**: resumable large-file evidence uploads (TUS) processed by a multi-process Node.js worker pool, OnlyOffice reports with multi-stage approvals, audit logging and access control aligned with **NIST SP 800-53**, and a repeatable Docker-based offline install. NestJS, React, PostgreSQL, Docker."),
             ("On-premises AI for RFQ estimation",
-             "Analyses hundreds of project documents (PDF, Excel, specifications, drawings) to extract technical, commercial and estimation data, with email ingestion and project-level context. Local LLM inference with vLLM behind FastAPI so sensitive documents never leave the client's servers; Active Directory sign-in. NestJS, React, PostgreSQL, Python."),
+             "Analyses hundreds of project documents (PDF, Excel, specifications, drawings) to extract technical, commercial and estimation data, with email ingestion and project-level context. **Local LLM inference with vLLM** behind FastAPI so sensitive documents never leave the client's servers; Active Directory sign-in. NestJS, React, PostgreSQL, Python."),
             ("Automotive sales platform",
-             "Architecture of 10–12 NestJS microservices behind a GraphQL gateway with RabbitMQ events and permission-based access. Integrated Authorize.net, DocuSign, Twilio, FCM, VinAudit and Google Places; deployed on Azure VMs and on-premises with Docker and Nginx."),
+             "Architecture of **10–12 NestJS microservices** behind a GraphQL gateway with RabbitMQ events and permission-based access. Integrated Authorize.net, DocuSign, Twilio, FCM, VinAudit and Google Places; deployed on Azure VMs and on-premises with Docker and Nginx."),
             ("Real-time ride-hailing platform",
-             "React Native rider and driver apps with live tracking, a real-time React admin portal, geospatial matching with PostGIS, and Stripe payments with cards, Apple Pay and Google Pay. Production on AWS (EC2, RDS, S3, ALB, ACM)."),
+             "React Native rider and driver apps with **live tracking**, a real-time React admin portal, geospatial matching with PostGIS, and **Stripe** payments with cards, Apple Pay and Google Pay. Production on AWS (EC2, RDS, S3, ALB, ACM)."),
             ("Voice AI agents",
-             "Scalable voice chatbots on LiveKit, a reusable LiveKit voice and video widget, and retrieval pipelines over live database data using Qdrant. NestJS, React, PostgreSQL, Redis, AWS."),
+             "Scalable **voice chatbots on LiveKit**, a reusable LiveKit voice and video widget, and **RAG** pipelines over live database data using Qdrant. NestJS, React, PostgreSQL, Redis, AWS."),
             ("Pet safety app with on-device AI",
-             "Research and development on background distress-sound detection with TensorFlow Lite in React Native native modules; led GPS collar integration from vendor evaluation to protocol, with real-time tracking and geofencing; PostGIS-based nearby search and chat; n8n content automation."),
+             "R&D on background distress-sound detection with **TensorFlow Lite** in React Native native modules; **led GPS collar integration** from vendor evaluation to protocol, with real-time tracking and geofencing; PostGIS-based nearby search and chat; n8n content automation."),
         ],
     ),
     dict(
@@ -110,7 +109,7 @@ EXPERIENCE = [
 OTHER_PROJECTS = [
     ("Luxury rental app (2023)", "iOS and Android app with admin panel for a luxury smart-home rental service: butler chat, member benefits, live expense tracking. React Native, Node.js, Stripe, AWS."),
     ("Video NFT minting platform (2023)", "Images to video NFTs with audio (FFmpeg), stored on Arweave, minted with Solidity; MERN on AWS EC2."),
-    ("saas-support-backend (open source)", "Multi-tenant NestJS API with Clerk organisation roles; customer API keys encrypted with AES-256-GCM and never returned; redacted structured logging."),
+    ("saas-support-backend (open source)", "Multi-tenant NestJS API with Clerk organisation roles; customer API keys encrypted with **AES-256-GCM** and never returned; redacted structured logging."),
     ("voice-chat-websockets (open source)", "Self-hosted voice loop: browser audio over WebSockets, Whisper speech-to-text and Piper text-to-speech on FastAPI."),
     ("Home lab", "Proxmox server running Home Assistant, camera monitoring and Ubuntu services, with ESP8266 home automation."),
     ("Independent bug bounty hunting on Bugcrowd (2015–2016)", "Hunted for vulnerabilities in public programs; where my security mindset began."),
@@ -131,6 +130,12 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def fmt(s):
+    """Escape, then turn **text** into bold."""
+    import re
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(s))
+
+
 def html():
     contact = [esc(LOCATION),
                '<span class="pf">Contact: message me on <a href="https://www.linkedin.com/in/th3un1qu3m4n">LinkedIn</a></span>']
@@ -140,11 +145,11 @@ def html():
 
     exp = []
     for e in EXPERIENCE:
-        bl = "".join(f"<li>{esc(b)}</li>" for b in e["bullets"])
+        bl = "".join(f"<li>{fmt(b)}</li>" for b in e["bullets"])
         proj = ""
         if e.get("projects"):
             proj = ('<p class="sublabel">Key projects (client names withheld under NDA)</p><ul>'
-                    + "".join(f"<li><strong>{esc(t)}:</strong> {esc(d)}</li>" for t, d in e["projects"]) + "</ul>")
+                    + "".join(f"<li><strong>{esc(t)}:</strong> {fmt(d)}</li>" for t, d in e["projects"]) + "</ul>")
         exp.append(f"""<div class="job">
 <h3>{esc(e['role'])}, {esc(e['org'])}</h3>
 <p class="meta">{esc(e['dates'])} | {esc(e['place'])}</p>
@@ -153,7 +158,7 @@ def html():
 </div>""")
     exp = "\n".join(exp)
 
-    other = "\n".join(f"<li><strong>{esc(t)}:</strong> {esc(d)}</li>" for t, d in OTHER_PROJECTS)
+    other = "\n".join(f"<li><strong>{esc(t)}:</strong> {fmt(d)}</li>" for t, d in OTHER_PROJECTS)
     edu = "\n".join(f"<p><strong>{esc(d)}</strong>, {esc(s)}, {esc(y)}</p>" for d, s, y in EDUCATION)
     certs = "\n".join(f"<li>{esc(n)}, {esc(i)}, {esc(d)}</li>" for n, i, d in CERTS)
 
@@ -225,7 +230,7 @@ li {{ break-inside: avoid; }}
 
 <section>
 <h2>Summary</h2>
-<p>{esc(SUMMARY)}</p>
+<p>{fmt(SUMMARY)}</p>
 </section>
 
 <section>
