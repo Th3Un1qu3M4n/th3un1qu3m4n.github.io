@@ -33,24 +33,36 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .lede { color: var(--muted); font-size: 1.125rem; margin: 0; max-width: 34rem; }
 
 /* Map */
-.map { position: relative; display: grid; grid-template-columns: 15rem 1fr 22rem; gap: 0; padding: 1.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.map { position: relative; display: grid; grid-template-columns: 15rem 1fr 25rem; gap: 0; padding: 1.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .map .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .col { position: relative; z-index: 1; }
 .cdom { grid-column: 1; display: flex; flex-direction: column; }
 .cdom .doms { flex: 1; display: flex; flex-direction: column; justify-content: space-around; max-height: 46rem; }
 .doms li + li { margin-top: 0.4rem; }
 .cproj { grid-column: 3; }
-.col > h2, .pgroup h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
+.col h2, .pgroup h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
 .pgroup + .pgroup { margin-top: 1.1rem; }
 .map ul { list-style: none; margin: 0; padding: 0; }
 .pgroup li + li { margin-top: 0.4rem; }
 
 .dom, .proj { width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left; cursor: pointer; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; transition: opacity 0.2s, border-color 0.2s, background 0.2s; }
 .dom { padding: 0.6rem 0.8rem; font-weight: 600; }
-.proj { padding: 0.5rem 0.75rem; font-size: 0.9375rem; justify-content: space-between; }
+.proj { padding: 0.55rem 0.6rem 0.55rem 0.8rem; justify-content: space-between; gap: 0.75rem; }
+.ptxt { display: flex; flex-direction: column; min-width: 0; }
+.pt { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.ps { color: var(--muted); font-size: 0.8125rem; line-height: 1.35; }
+.open { display: flex; align-items: center; gap: 0.35rem; flex: none; color: var(--muted); }
+.kinds { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
+.kind { font-size: 0.6875rem; line-height: 1; padding: 0.22rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.chev { width: 1rem; height: 1rem; transition: transform 0.15s; }
+.proj:hover .chev, .proj:focus-visible .chev { transform: translateX(2px); color: var(--signal); }
+.proj:hover .kind, .proj.on .kind { border-color: rgba(242, 184, 75, 0.5); color: var(--signal); }
+.phead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.hint { margin: 0 0 0.6rem; font-size: 0.8125rem; color: var(--signal); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dom .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); flex: none; transition: background 0.2s, box-shadow 0.2s; }
 .dom .dn { flex: 1; }
-.dom .cnt, .proj .yr { color: var(--muted); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dom .cnt { color: var(--muted); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .dom:hover, .proj:hover { border-color: #46557A; }
 .dom.on { border-color: var(--signal); }
 .dom.on .dot { background: var(--signal); box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.18); }
@@ -82,8 +94,11 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .py { display: block; font-family: var(--display); font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.25rem; }
 .pd { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; display: block; }
 
-.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.badges li { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9375rem; background: var(--panel); }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; }
+.certs li { display: flex; flex-direction: column; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.cn { font-weight: 600; line-height: 1.35; }
+.ci { color: var(--muted); font-size: 0.875rem; margin: 0.2rem 0 0.75rem; }
+.certs a { margin-top: auto; color: var(--signal); font-size: 0.875rem; font-weight: 600; text-underline-offset: 0.2em; }
 
 .contact { margin-top: 5rem; padding: clamp(1.75rem, 5vw, 3rem); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .contact p { color: var(--muted); margin: 0 0 1.5rem; }
@@ -111,6 +126,10 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.1
 .stack li { font-size: 0.875rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.55rem; }
 .setting { margin: 1rem 0 0; max-width: 40rem; }
 .dfig { margin-top: 1.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem; }
+.shot { margin: 1.25rem 0 0; }
+.shot-frame { max-height: 30rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { color: var(--muted); font-size: 0.8125rem; margin-top: 0.45rem; }
 .built { margin: 0; padding-left: 1.1rem; }
 .built li { margin-bottom: 0.35rem; }
 .built li::marker { color: var(--signal); }

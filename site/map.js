@@ -54,14 +54,14 @@
 
   doms.forEach(b => {
     const d = b.dataset.d;
-    b.addEventListener('mouseenter', () => { if (!pinned) apply({ d }); });
-    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) apply({ d }); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') apply(pinned); });
     b.addEventListener('click', () => { pinned = pinned && pinned.d === d ? null : { d }; apply(pinned); });
   });
   projs.forEach(b => {
     const p = b.dataset.p, ds = b.dataset.d.split(' ');
-    b.addEventListener('mouseenter', () => { if (!pinned) apply({ p, ds }); });
-    b.addEventListener('mouseleave', () => apply(pinned));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) apply({ p, ds }); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') apply(pinned); });
     b.addEventListener('click', () => {
       const dlg = document.getElementById('dlg-' + p);
       if (dlg && dlg.showModal) { dlg.dataset.opener = p; dlg.showModal(); }
