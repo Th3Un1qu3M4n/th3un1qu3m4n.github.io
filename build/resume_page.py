@@ -133,7 +133,7 @@ def esc(s):
 
 def html():
     contact = [esc(LOCATION),
-               '<span class="pf" data-ph="Email: you@example.com">Email and phone: available on request</span>']
+               '<span class="pf">Contact: message me on <a href="https://www.linkedin.com/in/th3un1qu3m4n">LinkedIn</a></span>']
     links = " | ".join(f'{esc(n)}: <a href="{u}">{esc(u.replace("https://", ""))}</a>' for n, u in LINKS)
 
     skills = "\n".join(f"<li><strong>{esc(a)}:</strong> {esc(b)}</li>" for a, b in SKILLS)
